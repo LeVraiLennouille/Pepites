@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<c-layout>
+  <c-page-header title="{{a-propos.page-header.title}}" accent="{{a-propos.page-header.accent}}" text="{{a-propos.page-header.text}}"></c-page-header>
+
+  <c-section>
+    <c-about-hero n="5" label="{{a-propos.about-hero.label}}" title="{{a-propos.about-hero.title}}" accent="{{a-propos.about-hero.accent}}" after="{{a-propos.about-hero.after}}" button="{{a-propos.about-hero.button}}">
+      <p>{{a-propos.p.1}}</p>
+      <p>{{a-propos.p.2}}</p>
+      <p>{{a-propos.p.3}}</p>
+      <p>{{a-propos.p.4}}</p>
+    </c-about-hero>
+  </c-section>
+
+  <c-section variant="dark">
+    <c-grid type="stats">
+      <c-stat variant="block" animate value="22" label="{{a-propos.stat.1.label}}"></c-stat>
+      <c-stat variant="block" animate value="100" suffix="%" label="{{a-propos.stat.2.label}}" reveal="1"></c-stat>
+      <c-stat variant="block" animate value="3" label="{{a-propos.stat.3.label}}" reveal="2"></c-stat>
+    </c-grid>
+  </c-section>
+
+  <c-section>
+    <c-section-head label="{{a-propos.section-head.1.label}}" title="{{a-propos.section-head.1.title}}" accent="{{a-propos.section-head.1.accent}}" after="{{a-propos.section-head.1.after}}" align="center"></c-section-head>
+    <c-grid type="values">
+      <c-value-card icon="🎯" title="{{a-propos.value-card.1.title}}" text="{{a-propos.value-card.1.text}}"></c-value-card>
+      <c-value-card icon="💡" title="{{a-propos.value-card.2.title}}" text="{{a-propos.value-card.2.text}}" reveal="1"></c-value-card>
+      <c-value-card icon="🤝" title="{{a-propos.value-card.3.title}}" text="{{a-propos.value-card.3.text}}" reveal="2"></c-value-card>
+    </c-grid>
+  </c-section>
+
+  <c-section variant="pale" id="pepite">
+    <c-section-head label="{{pepite.label}}" title="{{pepite.title}}" accent="{{pepite.accent}}" after="." text="{{pepite.text}}" align="center"></c-section-head>
+    <c-tabs>
+      <c-tab label="{{pepite.tab.1}}">
+        <p>{{pepite.p.1}}</p>
+        <c-checklist items="{{pepite.list.1}}"></c-checklist>
+      </c-tab>
+      <c-tab label="{{pepite.tab.2}}">
+        <p>{{pepite.p.2}}</p>
+        <c-checklist items="{{pepite.list.2}}"></c-checklist>
+      </c-tab>
+      <c-tab label="{{pepite.tab.3}}">
+        <c-timeline>
+          <c-timeline-item year="01" title="{{pepite.step.1.title}}" text="{{pepite.step.1.text}}"></c-timeline-item>
+          <c-timeline-item year="02" title="{{pepite.step.2.title}}" text="{{pepite.step.2.text}}" reveal="1"></c-timeline-item>
+          <c-timeline-item year="03" title="{{pepite.step.3.title}}" text="{{pepite.step.3.text}}" reveal="2"></c-timeline-item>
+          <c-timeline-item year="04" title="{{pepite.step.4.title}}" text="{{pepite.step.4.text}}" reveal="3"></c-timeline-item>
+        </c-timeline>
+      </c-tab>
+    </c-tabs>
+    <c-row type="actions" reveal="">
+      <c-btn tag="button" variant="outline" modal="pepite-conditions" label="{{pepite.modal.button}}"></c-btn>
+      <c-btn href="contact.html" label="{{pepite.cta}}" arrow></c-btn>
+    </c-row>
+    <p class="note">{{pepite.note}}</p>
+  </c-section>
+
+  <c-modal id="pepite-conditions" title="{{pepite.modal.title}}">
+    <p>{{pepite.modal.p.1}}</p>
+    <c-checklist items="{{pepite.modal.list}}"></c-checklist>
+    <p>{{pepite.modal.p.2}}</p>
+  </c-modal>
+
+  <c-section variant="pale">
+    <c-section-head label="{{a-propos.section-head.3.label}}" title="{{a-propos.section-head.3.title}}" accent="{{a-propos.section-head.3.accent}}" after="." align="center"></c-section-head>
+    <c-timeline>
+      <c-timeline-item year="2019" title="{{a-propos.timeline-item.5.title}}" text="{{a-propos.timeline-item.5.text}}"></c-timeline-item>
+      <c-timeline-item year="2021" title="{{a-propos.timeline-item.6.title}}" text="{{a-propos.timeline-item.6.text}}" reveal="1"></c-timeline-item>
+      <c-timeline-item year="2023" title="{{a-propos.timeline-item.7.title}}" text="{{a-propos.timeline-item.7.text}}" reveal="2"></c-timeline-item>
+      <c-timeline-item year="2026" title="{{a-propos.timeline-item.8.title}}" text="{{a-propos.timeline-item.8.text}}" reveal="3"></c-timeline-item>
+    </c-timeline>
+  </c-section>
+
+  <c-section>
+    <c-section-head label="{{a-propos.section-head.4.label}}" title="{{a-propos.section-head.4.title}}" accent="{{a-propos.section-head.4.accent}}" after="." align="center"></c-section-head>
+    <c-grid type="team">
+      <c-team-card n="40" role="{{a-propos.team-card.1.role}}" name="{{a-propos.team-card.1.name}}" text="{{a-propos.team-card.1.text}}"></c-team-card>
+      <c-team-card n="41" role="{{a-propos.team-card.2.role}}" name="{{a-propos.team-card.2.name}}" text="{{a-propos.team-card.2.text}}" reveal="1"></c-team-card>
+      <c-team-card n="42" role="{{a-propos.team-card.3.role}}" name="{{a-propos.team-card.3.name}}" text="{{a-propos.team-card.3.text}}" reveal="2"></c-team-card>
+      <c-team-card n="43" role="{{a-propos.team-card.4.role}}" name="{{a-propos.team-card.4.name}}" text="{{a-propos.team-card.4.text}}" reveal="3"></c-team-card>
+    </c-grid>
+  </c-section>
+
+  <c-section variant="pale">
+    <c-section-head label="{{a-propos.section-head.5.label}}" title="{{a-propos.section-head.5.title}}" accent="{{a-propos.section-head.5.accent}}" after="." align="center"></c-section-head>
+    <c-row type="chips" reveal="">
+      <c-chip label="{{a-propos.chip.1.label}}"></c-chip>
+      <c-chip label="{{a-propos.chip.2.label}}"></c-chip>
+      <c-chip label="{{a-propos.chip.3.label}}"></c-chip>
+      <c-chip label="{{a-propos.chip.4.label}}"></c-chip>
+      <c-chip label="{{a-propos.chip.5.label}}"></c-chip>
+      <c-chip label="{{a-propos.chip.6.label}}"></c-chip>
+      <c-chip label="{{a-propos.chip.7.label}}"></c-chip>
+      <c-chip label="{{a-propos.chip.8.label}}"></c-chip>
+      <c-chip label="{{a-propos.chip.9.label}}"></c-chip>
+      <c-chip label="{{a-propos.chip.10.label}}"></c-chip>
+      <c-chip label="{{a-propos.chip.11.label}}"></c-chip>
+    </c-row>
+  </c-section>
+
+  <c-cta title="{{a-propos.cta.title}}" accent="?" text="{{a-propos.cta.text}}" label="{{a-propos.cta.label}}"></c-cta>
+</c-layout>
+<script src="site.config.js"></script>
+<script src="lang/fr.js"></script>
+<script src="lang/en.js"></script>
+<script src="components.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

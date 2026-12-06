@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<c-layout>
+  <c-page-header title="{{portfolio.page-header.title}}" accent="{{portfolio.page-header.accent}}" text="{{portfolio.page-header.text}}"></c-page-header>
+
+  <c-stats-band>
+    <c-stat value="22" label="{{portfolio.stat.1.label}}"></c-stat>
+    <c-stat value="100" suffix="%" label="{{portfolio.stat.2.label}}"></c-stat>
+    <c-stat value="3" label="{{portfolio.stat.3.label}}"></c-stat>
+  </c-stats-band>
+
+  <c-section>
+    <c-row type="filters" reveal="">
+      <c-btn tag="button" size="filter" variant="secondary" class="filter-btn active-filter" filter="all" label="{{portfolio.btn.1.label}}"></c-btn>
+      <c-btn tag="button" size="filter" variant="outline" class="filter-btn" filter="identite" label="{{portfolio.btn.2.label}}"></c-btn>
+      <c-btn tag="button" size="filter" variant="outline" class="filter-btn" filter="social" label="{{portfolio.btn.3.label}}"></c-btn>
+      <c-btn tag="button" size="filter" variant="outline" class="filter-btn" filter="print" label="{{portfolio.btn.4.label}}"></c-btn>
+    </c-row>
+    <c-grid type="portfolio">
+      <c-portfolio-item category="identite" n="10" title="{{portfolio.portfolio-item.1.title}}" text="{{portfolio.portfolio-item.1.text}}"></c-portfolio-item>
+      <c-portfolio-item category="identite" n="11" title="{{portfolio.portfolio-item.2.title}}" text="{{portfolio.portfolio-item.2.text}}" reveal="1"></c-portfolio-item>
+      <c-portfolio-item category="identite" n="12" title="{{portfolio.portfolio-item.3.title}}" text="{{portfolio.portfolio-item.3.text}}" reveal="2"></c-portfolio-item>
+      <c-portfolio-item category="identite" n="13" title="{{portfolio.portfolio-item.4.title}}" text="{{portfolio.portfolio-item.4.text}}"></c-portfolio-item>
+      <c-portfolio-item category="identite" n="14" title="{{portfolio.portfolio-item.5.title}}" text="{{portfolio.portfolio-item.5.text}}" reveal="1"></c-portfolio-item>
+      <c-portfolio-item category="social" n="15" title="{{portfolio.portfolio-item.6.title}}" text="{{portfolio.portfolio-item.6.text}}" reveal="2"></c-portfolio-item>
+      <c-portfolio-item category="social" n="16" title="{{portfolio.portfolio-item.7.title}}" text="{{portfolio.portfolio-item.7.text}}"></c-portfolio-item>
+      <c-portfolio-item category="social" n="17" title="{{portfolio.portfolio-item.8.title}}" text="{{portfolio.portfolio-item.8.text}}" reveal="1"></c-portfolio-item>
+      <c-portfolio-item category="print" n="18" title="{{portfolio.portfolio-item.9.title}}" text="{{portfolio.portfolio-item.9.text}}" reveal="2"></c-portfolio-item>
+      <c-portfolio-item category="print" n="19" title="{{portfolio.portfolio-item.10.title}}" text="{{portfolio.portfolio-item.10.text}}"></c-portfolio-item>
+      <c-portfolio-item category="print" n="20" title="{{portfolio.portfolio-item.11.title}}" text="{{portfolio.portfolio-item.11.text}}" reveal="1"></c-portfolio-item>
+    </c-grid>
+    <c-section-foot text="{{portfolio.section-foot.text}}">
+      <c-btn label="{{portfolio.btn.5.label}}" href="contact.html" arrow></c-btn>
+    </c-section-foot>
+  </c-section>
+
+  <c-cta title="{{portfolio.cta.title}}" accent="{{portfolio.cta.accent}}" after="?" text="{{portfolio.cta.text}}" label="{{portfolio.cta.label}}"></c-cta>
+</c-layout>
+<script src="site.config.js"></script>
+<script src="lang/fr.js"></script>
+<script src="lang/en.js"></script>
+<script src="components.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

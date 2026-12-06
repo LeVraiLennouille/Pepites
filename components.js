@@ -1,0 +1,304 @@
+((root) => {
+  const SITE = root.SITE_CONFIG || require('./site.config.js');
+  const ICONS = {
+    instagram: 'M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z',
+    linkedin: 'M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z',
+    facebook: 'M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z'
+  };
+
+  const dictionaries = {};
+  const missing = new Set();
+
+  const dictionary = lang => {
+    if (!dictionaries[lang]) {
+      dictionaries[lang] = (root.I18N && root.I18N[lang]) || require(`./lang/${lang}.js`);
+    }
+    return dictionaries[lang];
+  };
+
+  const createContext = (page, lang, build) => {
+    const t = key => {
+      const value = dictionary(lang)[key];
+      if (value === undefined) {
+        missing.add(`${lang}:${key}`);
+        return key;
+      }
+      return value;
+    };
+    const prefix = lang === SITE.defaultLang ? '' : '../';
+    const langHref = (target, file) => {
+      if (target === lang) return build ? file : `${file}${target === SITE.defaultLang ? '' : `?lang=${target}`}`;
+      if (build) return `${prefix}${target === SITE.defaultLang ? '' : `${target}/`}${file}`;
+      return `${file}${target === SITE.defaultLang ? '' : `?lang=${target}`}`;
+    };
+    const to = href => (!build && lang !== SITE.defaultLang && /^[\w-]+\.html$/.test(href || '') ? `${href}?lang=${lang}` : href);
+    return { page, lang, build, t, langHref, to };
+  };
+
+  const registry = {};
+  const define = (tag, render) => { registry[tag] = render; };
+  const cx = (...names) => names.filter(Boolean).join(' ');
+  const reveal = delay => (delay === undefined ? '' : delay === '' ? 'reveal' : `reveal reveal-delay-${delay}`);
+  const attr = (name, value) => (value ? ` ${name}="${value}"` : '');
+  const img = (n, extra = '') => `<img src="https://picsum.photos/600/400?random=${n}"${extra}>`;
+  const heading = a => {
+    const accent = a.accent ? `<span class="text-accent">${a.accent}</span>` : '';
+    const after = a.after ? (/^[.!?,;:]/.test(a.after) ? a.after : ` ${a.after}`) : '';
+    return [a.title, accent].filter(Boolean).join(' ') + after;
+  };
+  const list = (value, separator = '|') => (value || '').split(separator).filter(Boolean);
+
+  const button = (a, ctx) => {
+    const tag = a.tag || 'a';
+    const classes = cx('btn', `btn-${a.variant || 'primary'}`, a.size && `btn-${a.size}`, reveal(a.reveal), a.class);
+    const href = tag === 'a' ? attr('href', ctx.to(a.href || '#')) : attr('type', a.type || 'button');
+    const arrow = 'arrow' in a ? ' <span class="arrow">→</span>' : '';
+    return `<${tag}${attr('class', classes)}${href}${attr('data-filter', a.filter)}${attr('data-modal', a.modal)}>${a.label}${arrow}</${tag}>`;
+  };
+
+  let uid = 0;
+
+  define('c-loader', () => `<div class="loader"><div class="loader-text">${img(1, ' class="loader-logo"')}</div><div class="loader-bar"><div class="loader-bar-fill"></div></div></div>`);
+
+  define('c-cursor', () => '<div class="cursor-blob"></div>');
+
+  define('c-back-to-top', (a, inner, ctx) => `<button type="button" class="back-to-top" aria-label="${ctx.t('ui.top')}">↑</button>`);
+
+  define('c-lightbox', (a, inner, ctx) => `<div class="lightbox" role="dialog" aria-modal="true" aria-label="${ctx.t('site.label')}"><button type="button" class="lightbox-close" data-close aria-label="${ctx.t('ui.close')}">×</button><button type="button" class="lightbox-nav lightbox-prev" aria-label="${ctx.t('ui.prev')}">‹</button><figure class="lightbox-figure"><img class="lightbox-image"><figcaption class="lightbox-caption"></figcaption></figure><button type="button" class="lightbox-nav lightbox-next" aria-label="${ctx.t('ui.next')}">›</button></div>`);
+
+  define('c-modal', (a, inner, ctx) => `<div class="modal" id="${a.id}" role="dialog" aria-modal="true" aria-labelledby="${a.id}-title"><div class="modal-backdrop" data-close></div><div class="card modal-dialog"><button type="button" class="modal-close" data-close aria-label="${ctx.t('ui.close')}">×</button><h3 id="${a.id}-title">${a.title}</h3>${inner}</div></div>`);
+
+  define('c-nav', (a, inner, ctx) => {
+    const link = ([href, key], extra) => `<a href="${ctx.to(href)}"${attr('class', cx(extra, href === ctx.page && 'active'))}>${ctx.t(key)}</a>`;
+    const links = SITE.nav.map(item => link(item)).join('');
+    const languages = Object.keys(SITE.languages);
+    const switcher = languages.length > 1
+      ? `<div class="lang-switch" role="group" aria-label="${ctx.t('ui.language')}">${languages.map(code => `<a href="${ctx.langHref(code, ctx.page)}" hreflang="${code}" lang="${code}"${code === ctx.lang ? ' class="is-active" aria-current="true"' : ''}>${SITE.languages[code].label}</a>`).join('')}</div>`
+      : '';
+    return `<nav class="nav" role="navigation" aria-label="${ctx.t('site.label')}"><div class="nav-inner"><a href="${ctx.to('index.html')}" class="nav-logo">${img(2)}</a><div class="nav-links">${links}${link(SITE.cta, 'nav-cta')}</div>${switcher}<button type="button" class="nav-burger" aria-label="${ctx.t('site.label')}"><span></span><span></span><span></span></button></div></nav><div class="mobile-menu">${links}${link(SITE.cta)}</div>`;
+  });
+
+  define('c-footer', (a, inner, ctx) => {
+    const column = (title, links) => `<div class="footer-col"><h4>${ctx.t(title)}</h4>${links.map(([href, key]) => `<a href="${ctx.to(href)}">${ctx.t(key)}</a>`).join('')}</div>`;
+    return `<footer class="footer"><div class="footer-inner"><div class="footer-top"><div><div class="footer-brand">${img(3)}</div><p class="footer-desc">${ctx.t('footer.desc')}</p></div>${column('footer.title.1', [...SITE.nav, SITE.cta])}${column('footer.title.2', SITE.services.map(key => ['services.html', key]))}${column('footer.title.3', SITE.legal)}</div><div class="footer-bottom"><span>${ctx.t('footer.copy')}</span><span>${ctx.t('footer.credit')}</span></div></div></footer>`;
+  });
+
+  define('c-img', a => `<img${attr('class', a.class)} src="https://picsum.photos/600/400?random=${a.n}"${a.width ? ` width="${a.width}" height="${a.height}"` : ''} loading="${a.loading || 'lazy'}">`);
+
+  define('c-btn', (a, inner, ctx) => button(a, ctx));
+
+  define('c-wave', () => '<div class="wavy-line"><svg viewBox="0 0 1440 60" preserveAspectRatio="none"><path d="M0 30 Q360 0 720 30 Q1080 60 1440 30 L1440 60 L0 60Z"/></svg></div>');
+
+  define('c-page-header', (a, inner) => `<header class="page-header${a.size ? ` page-header--${a.size}` : ''}">${a.code ? `<div class="error-code">${a.code}</div>` : ''}<h1 class="reveal">${heading(a)}</h1>${a.text ? `<p class="reveal reveal-delay-1">${a.text}</p>` : ''}${inner.trim() ? `<div class="row row--actions">${inner}</div>` : ''}</header>`);
+
+  define('c-section-head', a => `<div class="section-head reveal${a.align ? ` section-head--${a.align}` : ''}"><span class="section-label">${a.label}</span><h2 class="section-title">${heading(a)}</h2>${a.text ? `<p class="section-desc">${a.text}</p>` : ''}</div>`);
+
+  define('c-cta', (a, inner, ctx) => `<section class="cta-section"><h2 class="reveal">${heading(a)}</h2><p class="reveal reveal-delay-1">${a.text}</p>${button({ label: a.label, href: a.href || 'contact.html', arrow: '', reveal: '2' }, ctx)}</section>`);
+
+  define('c-marquee', (a, inner, ctx) => `<section class="stats-bar" aria-label="${ctx.t('site.label')}"><div class="stats-track">${inner.repeat(4)}</div></section>`);
+
+  define('c-stats-band', (a, inner, ctx) => `<section class="stats-bar" aria-label="${ctx.t('site.label')}"><div class="stats-static">${inner}</div></section>`);
+
+  define('c-stat', a => {
+    if (a.variant === 'block') {
+      const counter = 'animate' in a ? `${attr('data-count', a.value)}${attr('data-suffix', a.suffix)}>0` : `>${a.value}${a.suffix || ''}`;
+      return `<div class="stat-block ${reveal(a.reveal) || 'reveal'}"><div class="number"${counter}</div><p class="label">${a.label}</p></div>`;
+    }
+    return `<div class="stat-item"><span class="number">${a.value}${a.suffix || ''}</span><span class="label">${a.label}</span></div>`;
+  });
+
+  define('c-service-card', (a, inner, ctx) => {
+    const action = a.action === 'button'
+      ? button({ label: a.label, href: a.href, variant: 'outline', size: 'sm', arrow: '' }, ctx)
+      : `<a href="${ctx.to(a.href)}" class="service-link">${a.label} <span class="arrow">→</span></a>`;
+    return `<article class="${cx('card', 'service-card', a.size && `service-card--${a.size}`, reveal(a.reveal))}"><div class="service-icon">${a.icon}</div><h3>${a.title}</h3><p>${a.text}</p>${action}</article>`;
+  });
+
+  define('c-testimonial', a => `<div class="${cx('card', 'testimonial-card', reveal(a.reveal) || 'reveal')}"><div class="testimonial-stars">★★★★★</div><p class="testimonial-text">${a.text}</p><div class="testimonial-author">${a.author}</div></div>`);
+
+  define('c-process-step', a => `<div class="${cx('process-step', reveal(a.reveal) || 'reveal')}"><h4>${a.title}</h4><p>${a.text}</p></div>`);
+
+  define('c-value-card', a => `<div class="${cx('card', 'value-card', reveal(a.reveal) || 'reveal')}"><div class="value-emoji">${a.icon}</div><h4>${a.title}</h4><p>${a.text}</p></div>`);
+
+  define('c-portfolio-item', a => `<div class="${cx('portfolio-item', reveal(a.reveal) || 'reveal')}" data-category="${a.category}" tabindex="0" role="button">${img(a.n, ' loading="lazy"')}<div class="portfolio-overlay"><h4>${a.title}</h4><span>${a.text}</span></div></div>`);
+
+  define('c-chip', a => `<span class="chip">${a.label}</span>`);
+
+  define('c-checklist', a => `<ul class="checklist">${list(a.items).map(item => `<li>${item}</li>`).join('')}</ul>`);
+
+  define('c-legal-block', (a, inner) => `<div class="legal-block reveal"><h3>${a.title}</h3>${inner}</div>`);
+
+  define('c-layout', (a, inner) => `${a.loader === 'false' ? '' : '<c-loader></c-loader>'}<c-cursor></c-cursor><c-nav></c-nav><main>${inner}</main><c-footer></c-footer><c-back-to-top></c-back-to-top>${inner.includes('<c-portfolio-item') ? '<c-lightbox></c-lightbox>' : ''}`);
+
+  define('c-section', (a, inner) => `<section${attr('id', a.id)} class="${cx('section', a.variant && `section--${a.variant}`)}"><div class="${cx('section-inner', 'narrow' in a && 'section-inner--narrow')}">${inner}</div></section>`);
+
+  define('c-grid', (a, inner) => `<div class="grid grid--${a.type}">${inner}</div>`);
+
+  define('c-row', (a, inner) => `<div class="${cx('row', `row--${a.type}`, reveal(a.reveal))}">${inner}</div>`);
+
+  define('c-section-foot', (a, inner) => `<div class="section-foot reveal"><p>${a.text}</p>${inner}</div>`);
+
+  define('c-tabs', (a, inner) => {
+    const group = `tabs-${++uid}`;
+    const items = [...inner.matchAll(/<c-tab label="([^"]*)">([\s\S]*?)<\/c-tab>/g)];
+    const tabs = items.map(([, label], i) => `<button type="button" role="tab" class="${cx('tab', !i && 'is-active')}" id="${group}-tab-${i}" aria-controls="${group}-panel-${i}" aria-selected="${i === 0}" tabindex="${i ? -1 : 0}">${label}</button>`).join('');
+    const panels = items.map(([, , content], i) => `<div role="tabpanel" class="tab-panel" id="${group}-panel-${i}" aria-labelledby="${group}-tab-${i}"${i ? ' hidden' : ''}>${content}</div>`).join('');
+    return `<div class="tabs reveal"><div class="tab-list" role="tablist">${tabs}</div>${panels}</div>`;
+  });
+
+  define('c-hero', (a, inner, ctx) => `<header class="hero"><div class="hero-inner"><div class="hero-content"><div class="hero-badge"><span class="emoji">${a.icon}</span> ${a.badge}</div><h1><span class="line">${a.line1}</span><span class="line"><span class="highlight text-accent">${a.highlight}</span> ${a.line2}</span><span class="line">${a.line3}<span class="text-accent">.</span></span></h1><p class="hero-text">${a.text}</p><div class="hero-buttons">${button({ label: a.primary, href: a['primary-href'], arrow: '' }, ctx)}${button({ label: a.secondary, href: a['secondary-href'], variant: 'outline' }, ctx)}</div></div><div class="hero-visual"><div class="hero-img-wrapper">${img(a.n, ' width="420" height="500" loading="eager"')}</div><div class="hero-deco hero-deco--dot"></div><div class="hero-deco hero-deco--blob"></div><div class="hero-deco hero-deco--ring"></div><svg class="deco-squiggle deco-squiggle--wave" viewBox="0 0 80 80"><path class="draw-in" d="M10 40 Q25 10 40 40 Q55 70 70 40"/></svg><svg class="deco-squiggle deco-squiggle--cross float" viewBox="0 0 60 60"><circle cx="30" cy="30" r="8"/><path d="M30 10 L30 50 M10 30 L50 30"/></svg></div></div></header>`);
+
+  define('c-about-hero', (a, inner, ctx) => `<div class="about-hero reveal"><div class="about-img">${img(a.n, ' width="600" height="500" loading="lazy"')}</div><div class="about-text"><span class="section-label">${a.label}</span><h2>${heading(a)}</h2>${inner}${button({ label: a.button, href: a.href || 'contact.html', arrow: '' }, ctx)}</div></div>`);
+
+  const contactDetail = ([icon, label, text]) => `<div class="contact-detail"><div class="contact-detail-icon">${icon}</div><div class="contact-detail-text"><strong>${label}</strong>${text}</div></div>`;
+  const socialLink = (name, ctx) => `<a href="#" class="social-link" aria-label="${ctx.t('site.label')}"><svg viewBox="0 0 24 24"><path d="${ICONS[name]}"/></svg></a>`;
+
+  define('c-contact-card', (a, inner, ctx) => `<div class="contact-wrap reveal"><div class="card contact-info"><h3>${a.title}<span class="text-accent">${a.accent}</span></h3>${SITE.contact.map(([icon, label, text]) => contactDetail([icon, ctx.t(label), ctx.t(text)])).join('')}<hr class="divider"><p class="contact-note">${a.note}</p><div class="contact-socials">${SITE.socials.map(name => socialLink(name, ctx)).join('')}</div></div></div>`);
+
+  const form = (a, fields, ctx, modifier = '') => `<form class="${cx('form', modifier)}" novalidate${attr('data-endpoint', SITE.form.endpoint)}${attr('data-mailto', SITE.form.mailto)} data-subject="${ctx.t('form.subject')}" data-required="${ctx.t('form.required')}" data-invalid="${ctx.t('form.invalid')}" data-sending="${ctx.t('form.sending')}"><input class="visually-hidden" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">${fields}${button({ tag: 'button', type: 'submit', label: a.submit, arrow: '' }, ctx)}<p class="form-error" role="alert">${ctx.t('form.error')}</p><p class="form-success" role="status">${a.success}</p></form>`;
+
+  define('c-form', (a, inner, ctx) => `<div class="card form-card reveal"><h3>${heading(a)}</h3>${form(a, inner, ctx)}</div>`);
+
+  define('c-field', a => {
+    const id = `field-${++uid}`;
+    const required = 'required' in a ? ' required' : '';
+    const common = `id="${id}" name="${a.name}" placeholder="${a.placeholder || ''}"${required}`;
+    const controls = {
+      textarea: `<textarea ${common} rows="${a.rows || 5}"></textarea>`,
+      select: `<select id="${id}" name="${a.name}"${required}><option value="">${a.placeholder || ''}</option>${list(a.options).map(option => `<option>${option}</option>`).join('')}</select>`
+    };
+    const control = controls[a.type] || `<input type="${a.type || 'text'}" ${common}>`;
+    return `<div class="field"><label${'hidelabel' in a ? ' class="visually-hidden"' : ''} for="${id}">${a.label}</label>${control}<span class="field-error"></span></div>`;
+  });
+
+  define('c-newsletter', (a, inner, ctx) => `<section class="newsletter"><div class="newsletter-inner"><h2 class="reveal">${heading(a)}</h2><p class="reveal reveal-delay-1">${a.text}</p>${form(a, `<c-field hidelabel type="email" name="email" label="${a.label}" placeholder="${a.placeholder}" required></c-field>`, ctx, 'form--inline')}</div></section>`);
+
+  define('c-faq', (a, inner) => `<div class="faq">${inner}</div>`);
+
+  define('c-faq-item', a => `<details class="${cx('faq-item', reveal(a.reveal) || 'reveal')}" name="faq"><summary>${a.question}<span class="faq-icon">+</span></summary><div class="faq-answer"><p>${a.answer}</p></div></details>`);
+
+  define('c-pricing-card', (a, inner, ctx) => {
+    const featured = 'featured' in a;
+    const features = list(a.features).map(item => `<li>${item}</li>`).join('');
+    const action = button({ label: a.label, href: a.href || 'contact.html', variant: featured ? 'primary' : 'outline', arrow: '' }, ctx);
+    return `<div class="${cx('card', 'pricing-card', featured && 'pricing-card--featured', reveal(a.reveal) || 'reveal')}">${a.badge ? `<span class="pricing-badge">${a.badge}</span>` : ''}<h3 class="pricing-name">${a.name}</h3><div class="pricing-price"><span class="pricing-currency">${a.currency || '€'}</span>${a.price}<span class="pricing-period">${a.period}</span></div><p class="pricing-text">${a.text}</p><ul class="checklist">${features}</ul>${action}</div>`;
+  });
+
+  define('c-team-card', a => `<div class="${cx('card', 'team-card', reveal(a.reveal) || 'reveal')}">${img(a.n, ' loading="lazy"')}<div class="team-card-body"><span class="team-role">${a.role}</span><h4>${a.name}</h4><p>${a.text}</p></div></div>`);
+
+  define('c-timeline', (a, inner) => `<div class="timeline">${inner}</div>`);
+
+  define('c-timeline-item', a => `<div class="${cx('timeline-item', reveal(a.reveal) || 'reveal')}"><span class="timeline-year">${a.year}</span><h4>${a.title}</h4><p>${a.text}</p></div>`);
+
+  define('c-logos', a => `<div class="logos reveal">${Array.from({ length: Number(a.count || 6) }, (_, i) => img(Number(a.n) + i, ' loading="lazy"')).join('')}</div>`);
+
+  const parseAttrs = raw => {
+    const attrs = {};
+    raw.replace(/([\w-]+)(?:="([^"]*)")?/g, (match, name, value) => { attrs[name] = value === undefined ? '' : value; return match; });
+    return attrs;
+  };
+
+  const resolve = (html, ctx) => html.replace(/\{\{([\w.-]+)\}\}/g, (match, key) => ctx.t(key));
+
+  const expand = (html, ctx) => {
+    uid = 0;
+    let output = resolve(html, ctx);
+    const open = new RegExp(`<(${Object.keys(registry).join('|')})((?:\\s+[\\w-]+(?:="[^"]*")?)*)\\s*>`);
+    for (let guard = 0; guard < 100000; guard++) {
+      const match = open.exec(output);
+      if (!match) return output;
+      const [opening, tag, rawAttrs] = match;
+      const start = match.index + opening.length;
+      const tagPattern = new RegExp(`<(/?)${tag}(?=[\\s>])`, 'g');
+      tagPattern.lastIndex = start;
+      let depth = 1;
+      let end = -1;
+      let found;
+      while ((found = tagPattern.exec(output))) {
+        depth += found[1] ? -1 : 1;
+        if (!depth) { end = found.index; break; }
+      }
+      const closing = output.indexOf('>', end) + 1;
+      output = output.slice(0, match.index) + registry[tag](parseAttrs(rawAttrs), output.slice(start, end), ctx) + output.slice(closing);
+    }
+    return output;
+  };
+
+  const baseUrl = () => SITE.url.replace(/\/$/, '');
+  const pageUrl = (lang, file) => `${baseUrl()}/${lang === SITE.defaultLang ? '' : `${lang}/`}${file === 'index.html' ? '' : file}`;
+  const pageTitle = ctx => ctx.t(`seo.${ctx.page.replace(/\.html$/, '')}.title`);
+
+  const structuredData = (ctx, html) => {
+    const base = baseUrl();
+    const graph = [
+      { '@type': 'Organization', '@id': `${base}/#organization`, name: ctx.t('site.name'), url: `${base}/`, logo: SITE.logo },
+      { '@type': 'WebSite', '@id': `${base}/#website`, name: ctx.t('site.name'), url: pageUrl(ctx.lang, 'index.html'), inLanguage: ctx.lang, publisher: { '@id': `${base}/#organization` } }
+    ];
+    if (ctx.page !== 'index.html') {
+      graph.push({
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: ctx.t('nav.index'), item: pageUrl(ctx.lang, 'index.html') },
+          { '@type': 'ListItem', position: 2, name: pageTitle(ctx), item: pageUrl(ctx.lang, ctx.page) }
+        ]
+      });
+    }
+    const questions = [...html.matchAll(/<c-faq-item((?:\s+[\w-]+(?:="[^"]*")?)*)\s*>/g)].map(match => parseAttrs(match[1]));
+    if (questions.length) {
+      graph.push({
+        '@type': 'FAQPage',
+        mainEntity: questions.map(q => ({ '@type': 'Question', name: q.question, acceptedAnswer: { '@type': 'Answer', text: q.answer } }))
+      });
+    }
+    const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
+    return `<script type="application/ld+json">${json}</script>`;
+  };
+
+  const headTags = (ctx, html) => {
+    const page = SITE.pages[ctx.page] || {};
+    const description = ctx.t(`seo.${ctx.page.replace(/\.html$/, '')}.description`);
+    const title = ctx.page === 'index.html' ? pageTitle(ctx) : `${pageTitle(ctx)} | ${ctx.t('site.name')}`;
+    const url = pageUrl(ctx.lang, ctx.page);
+    const favicon = `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">${SITE.favicon}</text></svg>`)}`;
+    const codes = Object.keys(SITE.languages);
+    return [
+      `<title>${title}</title>`,
+      `<meta name="description" content="${description}">`,
+      page.noindex ? '<meta name="robots" content="noindex">' : '',
+      `<link rel="canonical" href="${url}">`,
+      ...codes.map(code => `<link rel="alternate" hreflang="${code}" href="${pageUrl(code, ctx.page)}">`),
+      `<link rel="alternate" hreflang="x-default" href="${pageUrl(SITE.defaultLang, ctx.page)}">`,
+      `<link rel="icon" href="${favicon}">`,
+      `<meta name="theme-color" content="${SITE.themeColor}">`,
+      '<meta property="og:type" content="website">',
+      `<meta property="og:site_name" content="${ctx.t('site.name')}">`,
+      `<meta property="og:title" content="${title}">`,
+      `<meta property="og:description" content="${description}">`,
+      `<meta property="og:url" content="${url}">`,
+      `<meta property="og:image" content="${SITE.ogImage}">`,
+      `<meta property="og:locale" content="${SITE.languages[ctx.lang].locale}">`,
+      ...codes.filter(code => code !== ctx.lang).map(code => `<meta property="og:locale:alternate" content="${SITE.languages[code].locale}">`),
+      '<meta name="twitter:card" content="summary_large_image">',
+      `<meta name="twitter:title" content="${title}">`,
+      `<meta name="twitter:description" content="${description}">`,
+      `<meta name="twitter:image" content="${SITE.ogImage}">`,
+      structuredData(ctx, html)
+    ].filter(Boolean).join('\n  ');
+  };
+
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports = { SITE, createContext, resolve, expand, headTags, pageUrl, missing };
+  }
+
+  if (typeof document !== 'undefined') {
+    const requested = new URLSearchParams(location.search).get('lang');
+    const lang = SITE.languages[requested] ? requested : SITE.defaultLang;
+    const ctx = createContext(location.pathname.split('/').pop() || 'index.html', lang, false);
+    document.documentElement.lang = lang;
+    document.querySelectorAll('c-layout').forEach(layout => {
+      const source = resolve(layout.outerHTML, ctx);
+      document.head.insertAdjacentHTML('beforeend', headTags(ctx, source));
+      layout.outerHTML = expand(source, ctx);
+    });
+  }
+})(typeof globalThis !== 'undefined' ? globalThis : this);

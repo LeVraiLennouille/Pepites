@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<c-layout>
+  <c-hero icon="🧠" badge="{{index.hero.badge}}" line1="{{index.hero.line1}}" highlight="{{index.hero.highlight}}" line2="{{index.hero.line2}}" line3="{{index.hero.line3}}" text="{{index.hero.text}}" primary="{{index.hero.primary}}" primary-href="contact.html" secondary="{{index.hero.secondary}}" secondary-href="portfolio.html" n="4"></c-hero>
+
+  <c-marquee>
+    <c-stat value="22" label="{{index.stat.1.label}}"></c-stat>
+    <c-stat value="100" suffix="%" label="{{index.stat.2.label}}"></c-stat>
+    <c-stat value="3" label="{{index.stat.3.label}}"></c-stat>
+  </c-marquee>
+
+  <c-section id="services">
+    <c-section-head label="{{index.section-head.1.label}}" title="{{index.section-head.1.title}}" accent="{{index.section-head.1.accent}}" after="." text="{{index.section-head.1.text}}"></c-section-head>
+    <c-grid type="services">
+      <c-service-card icon="🚀" title="{{index.service-card.1.title}}" text="{{index.service-card.1.text}}" label="{{index.service-card.1.label}}" href="services.html" reveal="1"></c-service-card>
+      <c-service-card icon="👀" title="{{index.service-card.2.title}}" text="{{index.service-card.2.text}}" label="{{index.service-card.2.label}}" href="services.html" reveal="2"></c-service-card>
+      <c-service-card icon="🤳" title="{{index.service-card.3.title}}" text="{{index.service-card.3.text}}" label="{{index.service-card.3.label}}" href="services.html" reveal="3"></c-service-card>
+      <c-service-card icon="📄" title="{{index.service-card.4.title}}" text="{{index.service-card.4.text}}" label="{{index.service-card.4.label}}" href="services.html" reveal="4"></c-service-card>
+    </c-grid>
+  </c-section>
+
+  <c-wave></c-wave>
+
+  <c-section variant="pale" id="testimonials">
+    <c-section-head label="{{index.section-head.2.label}}" title="{{index.section-head.2.title}}" accent="{{index.section-head.2.accent}}" after="{{index.section-head.2.after}}" align="tight"></c-section-head>
+    <c-row type="slider">
+      <c-testimonial text="{{index.testimonial.1.text}}" author="{{index.testimonial.1.author}}"></c-testimonial>
+      <c-testimonial text="{{index.testimonial.2.text}}" author="{{index.testimonial.2.author}}" reveal="1"></c-testimonial>
+      <c-testimonial text="{{index.testimonial.3.text}}" author="{{index.testimonial.3.author}}"></c-testimonial>
+    </c-row>
+  </c-section>
+
+  <c-section>
+    <c-section-head label="{{index.section-head.3.label}}" title="{{index.section-head.3.title}}" accent="{{index.section-head.3.accent}}" after="." align="center"></c-section-head>
+    <c-logos n="30" count="6"></c-logos>
+  </c-section>
+
+  <c-newsletter title="{{index.newsletter.title}}" accent="{{index.newsletter.accent}}" after="?" text="{{index.newsletter.text}}" label="{{index.newsletter.label}}" placeholder="{{index.newsletter.placeholder}}" submit="{{index.newsletter.submit}}" success="{{index.newsletter.success}}"></c-newsletter>
+
+  <c-cta title="{{index.cta.title}}" accent="?" text="{{index.cta.text}}" label="{{index.cta.label}}"></c-cta>
+</c-layout>
+<script src="site.config.js"></script>
+<script src="lang/fr.js"></script>
+<script src="lang/en.js"></script>
+<script src="components.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

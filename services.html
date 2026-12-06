@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<c-layout>
+  <c-page-header title="{{services.page-header.title}}" accent="{{services.page-header.accent}}" text="{{services.page-header.text}}"></c-page-header>
+
+  <c-section>
+    <c-grid type="services">
+      <c-service-card icon="🚀" title="{{services.service-card.1.title}}" text="{{services.service-card.1.text}}" label="{{services.service-card.1.label}}" href="contact.html" size="lg" action="button" reveal=""></c-service-card>
+      <c-service-card icon="👀" title="{{services.service-card.2.title}}" text="{{services.service-card.2.text}}" label="{{services.service-card.2.label}}" href="contact.html" size="lg" action="button" reveal="1"></c-service-card>
+      <c-service-card icon="🤳" title="{{services.service-card.3.title}}" text="{{services.service-card.3.text}}" label="{{services.service-card.3.label}}" href="contact.html" size="lg" action="button" reveal="2"></c-service-card>
+      <c-service-card icon="📄" title="{{services.service-card.4.title}}" text="{{services.service-card.4.text}}" label="{{services.service-card.4.label}}" href="contact.html" size="lg" action="button" reveal="3"></c-service-card>
+    </c-grid>
+  </c-section>
+
+  <c-section variant="pale">
+    <c-section-head label="{{services.section-head.1.label}}" title="{{services.section-head.1.title}}" accent="" after="." text="{{services.section-head.1.text}}" align="center"></c-section-head>
+    <c-grid type="process">
+      <c-process-step title="{{services.process-step.1.title}}" text="{{services.process-step.1.text}}"></c-process-step>
+      <c-process-step title="{{services.process-step.2.title}}" text="{{services.process-step.2.text}}" reveal="1"></c-process-step>
+      <c-process-step title="{{services.process-step.3.title}}" text="{{services.process-step.3.text}}" reveal="2"></c-process-step>
+      <c-process-step title="{{services.process-step.4.title}}" text="{{services.process-step.4.text}}" reveal="3"></c-process-step>
+    </c-grid>
+  </c-section>
+
+  <c-section>
+    <c-section-head label="{{services.section-head.2.label}}" title="{{services.section-head.2.title}}" accent="{{services.section-head.2.accent}}" after="." text="{{services.section-head.2.text}}" align="center"></c-section-head>
+    <c-grid type="pricing">
+      <c-pricing-card name="{{services.pricing-card.1.name}}" price="29" period="{{services.pricing-card.1.period}}" text="{{services.pricing-card.1.text}}" features="{{services.pricing-card.1.features}}" label="{{services.pricing-card.1.label}}"></c-pricing-card>
+      <c-pricing-card featured badge="{{services.pricing-card.2.badge}}" name="{{services.pricing-card.2.name}}" price="59" period="{{services.pricing-card.2.period}}" text="{{services.pricing-card.2.text}}" features="{{services.pricing-card.2.features}}" label="{{services.pricing-card.2.label}}" reveal="1"></c-pricing-card>
+      <c-pricing-card name="{{services.pricing-card.3.name}}" price="99" period="{{services.pricing-card.3.period}}" text="{{services.pricing-card.3.text}}" features="{{services.pricing-card.3.features}}" label="{{services.pricing-card.3.label}}" reveal="2"></c-pricing-card>
+    </c-grid>
+  </c-section>
+
+  <c-cta title="{{services.cta.title}}" accent="?" text="{{services.cta.text}}" label="{{services.cta.label}}"></c-cta>
+</c-layout>
+<script src="site.config.js"></script>
+<script src="lang/fr.js"></script>
+<script src="lang/en.js"></script>
+<script src="components.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

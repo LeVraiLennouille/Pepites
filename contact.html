@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<c-layout>
+  <c-page-header title="{{contact.page-header.title}}" accent="!" text="{{contact.page-header.text}}"></c-page-header>
+
+  <c-section>
+    <c-grid type="contact">
+      <c-form title="{{contact.form.title}}" accent="." submit="{{contact.form.submit}}" success="{{contact.form.success}}">
+        <c-grid type="fields">
+          <c-field name="name" label="{{contact.field.1.label}}" placeholder="{{contact.field.1.placeholder}}" required></c-field>
+          <c-field name="email" type="email" label="{{contact.field.2.label}}" placeholder="{{contact.field.2.placeholder}}" required></c-field>
+        </c-grid>
+        <c-field name="subject" type="select" label="{{contact.field.3.label}}" placeholder="{{contact.field.3.placeholder}}" options="{{contact.field.3.options}}" required></c-field>
+        <c-field name="message" type="textarea" label="{{contact.field.4.label}}" placeholder="{{contact.field.4.placeholder}}" required></c-field>
+      </c-form>
+      <c-contact-card title="{{contact.contact-card.title}}" accent="." note="{{contact.contact-card.note}}"></c-contact-card>
+    </c-grid>
+  </c-section>
+
+  <c-section variant="pale">
+    <c-section-head label="{{contact.section-head.label}}" title="{{contact.section-head.title}}" accent="{{contact.section-head.accent}}" after="." align="center"></c-section-head>
+    <c-faq>
+      <c-faq-item question="{{contact.faq-item.1.question}}" answer="{{contact.faq-item.1.answer}}"></c-faq-item>
+      <c-faq-item question="{{contact.faq-item.2.question}}" answer="{{contact.faq-item.2.answer}}" reveal="1"></c-faq-item>
+      <c-faq-item question="{{contact.faq-item.3.question}}" answer="{{contact.faq-item.3.answer}}" reveal="2"></c-faq-item>
+      <c-faq-item question="{{contact.faq-item.4.question}}" answer="{{contact.faq-item.4.answer}}" reveal="3"></c-faq-item>
+    </c-faq>
+  </c-section>
+</c-layout>
+<script src="site.config.js"></script>
+<script src="lang/fr.js"></script>
+<script src="lang/en.js"></script>
+<script src="components.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
