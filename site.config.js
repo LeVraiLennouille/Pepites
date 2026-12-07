@@ -2,8 +2,8 @@
   const config = {
     url: 'https://example.com',
     favicon: '🚀',
-    themeColor: '#2321bc',
-    themeColorDark: '#0e0e1c',
+    themeColor: '#0f4c3a',
+    themeColorDark: '#0a1612',
     ogImage: 'https://picsum.photos/1200/630?random=99',
     logo: 'https://picsum.photos/600/400?random=2',
     defaultLang: 'fr',

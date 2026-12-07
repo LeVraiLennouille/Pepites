@@ -193,7 +193,7 @@ Le thème repose sur des variables sémantiques de `style.css` :
 | `--rgb-card` | Fond des cartes, champs, pastilles |
 | `--rgb-surface` | Fond des sections alternées et bordures de cartes |
 | `--rgb-text` | Couleur du texte |
-| `--rgb-heading` | Titres et libellés colorés (bleu foncé en clair, bleu clair en sombre) |
+| `--rgb-heading` | Titres et libellés colorés (vert foncé en clair, vert clair en sombre) |
 | `--rgb-muted`, `--rgb-soft`, `--rgb-quote` | Textes secondaires |
 | `--rgb-primary-light` | Décors, bordures et fonds doux |
 
@@ -341,7 +341,7 @@ Pour vérifier le résultat, copie l'URL d'une page publiée dans l'outil « Tes
 | `<c-hero>` | `icon`, `badge`, `line1`, `highlight`, `line2`, `line3`, `text`, `primary`, `primary-href`, `secondary`, `secondary-href`, `n` | Grand héros de l'accueil avec image et décors. |
 | `<c-page-header>` | `title`, `accent`, `after`, `text`, `size="full"`, `code` | En-tête de page. Le mot `accent` est coloré. Le contenu interne devient une rangée de boutons. |
 | `<c-section-head>` | `label`, `title`, `accent`, `after`, `text`, `align` : `center` ou `tight` | Titre de section : étiquette, titre, description. |
-| `<c-cta>` | `title`, `accent`, `after`, `text`, `label`, `href` | Bandeau d'appel à l'action bleu. |
+| `<c-cta>` | `title`, `accent`, `after`, `text`, `label`, `href` | Bandeau d’appel à l’action coloré (couleur de marque). |
 | `<c-newsletter>` | `title`, `accent`, `after`, `text`, `label`, `placeholder`, `submit`, `success` | Bandeau d'inscription avec champ email. |
 | `<c-section-foot>` | `text` | Texte et bouton de fin de section. Avec contenu. |
 

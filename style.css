@@ -1,12 +1,12 @@
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,400&display=swap');
 
 :root {
-  --rgb-brand: 35, 33, 188;
-  --rgb-primary: 98, 150, 247;
-  --rgb-primary-light: 175, 193, 237;
-  --rgb-surface: 240, 242, 249;
-  --rgb-accent: 247, 108, 94;
-  --rgb-ink: 26, 26, 46;
+  --rgb-brand: 15, 76, 58;
+  --rgb-primary: 46, 160, 112;
+  --rgb-primary-light: 183, 220, 200;
+  --rgb-surface: 241, 246, 242;
+  --rgb-accent: 217, 119, 6;
+  --rgb-ink: 20, 36, 30;
   --rgb-white: 255, 255, 255;
   --rgb-black: 0, 0, 0;
   --rgb-muted: 102, 102, 102;
@@ -234,15 +234,15 @@
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --rgb-bg: 14, 14, 28;
-  --rgb-card: 28, 28, 52;
-  --rgb-surface: 21, 21, 42;
-  --rgb-text: 232, 234, 246;
-  --rgb-heading: 175, 193, 237;
-  --rgb-muted: 160, 165, 192;
-  --rgb-soft: 178, 183, 208;
-  --rgb-quote: 196, 201, 226;
-  --rgb-primary-light: 58, 68, 146;
+  --rgb-bg: 10, 22, 18;
+  --rgb-card: 20, 40, 33;
+  --rgb-surface: 15, 31, 25;
+  --rgb-text: 232, 242, 236;
+  --rgb-heading: 183, 220, 200;
+  --rgb-muted: 158, 181, 168;
+  --rgb-soft: 176, 198, 186;
+  --rgb-quote: 196, 214, 204;
+  --rgb-primary-light: 36, 84, 64;
   --image-brightness: 0.85;
 }
 
