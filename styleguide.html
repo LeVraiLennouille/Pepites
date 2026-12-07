@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<c-layout loader="false">
+  <c-page-header title="Style" accent="guide" text="Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod."></c-page-header>
+
+  <c-section>
+    <c-spec-group name="--color-*" wide>
+      <c-swatch token="brand"></c-swatch>
+      <c-swatch token="primary"></c-swatch>
+      <c-swatch token="primary-light"></c-swatch>
+      <c-swatch token="surface"></c-swatch>
+      <c-swatch token="accent"></c-swatch>
+      <c-swatch token="ink"></c-swatch>
+      <c-swatch token="bg"></c-swatch>
+      <c-swatch token="card"></c-swatch>
+      <c-swatch token="text"></c-swatch>
+      <c-swatch token="heading"></c-swatch>
+      <c-swatch token="muted"></c-swatch>
+      <c-swatch token="success"></c-swatch>
+      <c-swatch token="danger"></c-swatch>
+    </c-spec-group>
+
+    <c-spec-group name="typography" wide>
+      <c-spec label="h1"><h1>Lorem ipsum</h1></c-spec>
+      <c-spec label="h2"><h2>Lorem ipsum dolor</h2></c-spec>
+      <c-spec label="h3"><h3>Lorem ipsum dolor sit</h3></c-spec>
+      <c-spec label="h4"><h4>Lorem ipsum dolor sit amet</h4></c-spec>
+      <c-spec label="p"><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p></c-spec>
+      <c-spec label="span.text-accent"><h3>Lorem <span class="text-accent">ipsum</span></h3></c-spec>
+    </c-spec-group>
+
+    <c-spec-group name="c-btn">
+      <c-spec label="variant=primary arrow"><c-btn label="Lorem ipsum" href="#" arrow></c-btn></c-spec>
+      <c-spec label="variant=secondary"><c-btn label="Lorem ipsum" href="#" variant="secondary"></c-btn></c-spec>
+      <c-spec label="variant=outline"><c-btn label="Lorem ipsum" href="#" variant="outline"></c-btn></c-spec>
+      <c-spec label="variant=outline size=sm"><c-btn label="Lorem ipsum" href="#" variant="outline" size="sm"></c-btn></c-spec>
+      <c-spec label="tag=button size=filter"><c-btn tag="button" size="filter" variant="outline" label="Lorem"></c-btn></c-spec>
+    </c-spec-group>
+
+    <c-spec-group name="c-section-head" wide>
+      <c-spec label="default"><c-section-head label="Lorem ipsum" title="Dolor sit" accent="amet" after="." text="Consectetur adipiscing elit sed do eiusmod tempor."></c-section-head></c-spec>
+      <c-spec label="align=center"><c-section-head label="Lorem ipsum" title="Dolor sit" accent="amet" after="." text="Consectetur adipiscing elit sed do eiusmod tempor." align="center"></c-section-head></c-spec>
+    </c-spec-group>
+
+    <c-spec-group name="c-chip, c-checklist, c-stat">
+      <c-spec label="c-chip"><c-chip label="Lorem ipsum"></c-chip></c-spec>
+      <c-spec label="c-checklist items=a|b|c"><c-checklist items="Lorem ipsum dolor|Sit amet consectetur|Adipiscing elit sed"></c-checklist></c-spec>
+      <c-spec label="c-stat (bandeau)"><c-stat value="22" label="Lorem ipsum"></c-stat></c-spec>
+    </c-spec-group>
+
+    <c-spec-group name="c-row" wide>
+      <c-spec label="type=chips"><c-row type="chips"><c-chip label="Lorem"></c-chip><c-chip label="Ipsum dolor"></c-chip><c-chip label="Sit amet"></c-chip></c-row></c-spec>
+      <c-spec label="type=filters"><c-row type="filters"><c-btn tag="button" size="filter" variant="secondary" label="Lorem"></c-btn><c-btn tag="button" size="filter" variant="outline" label="Ipsum"></c-btn></c-row></c-spec>
+      <c-spec label="type=actions"><c-row type="actions"><c-btn label="Lorem ipsum" href="#" arrow></c-btn><c-btn variant="outline" label="Dolor sit" href="#"></c-btn></c-row></c-spec>
+    </c-spec-group>
+
+    <c-spec-group name="c-section-foot" wide>
+      <c-spec label="text + contenu"><c-section-foot text="Lorem ipsum dolor sit amet consectetur."><c-btn label="Adipiscing elit" href="#" arrow></c-btn></c-section-foot></c-spec>
+    </c-spec-group>
+  </c-section>
+
+  <c-section variant="pale">
+    <c-spec-group name="c-service-card">
+      <c-spec label="default"><c-service-card icon="🚀" title="Lorem ipsum" text="Dolor sit amet consectetur adipiscing elit sed do eiusmod." label="Sit amet" href="#"></c-service-card></c-spec>
+      <c-spec label="size=lg action=button"><c-service-card icon="👀" title="Lorem ipsum" text="Dolor sit amet consectetur adipiscing elit sed do eiusmod." label="Sit amet" href="#" size="lg" action="button"></c-service-card></c-spec>
+    </c-spec-group>
+
+    <c-spec-group name="c-pricing-card">
+      <c-spec label="default"><c-pricing-card name="Lorem" price="29" period="/ipsum" text="Dolor sit amet consectetur." features="Lorem ipsum dolor|Sit amet consectetur|Adipiscing elit" label="Sit amet"></c-pricing-card></c-spec>
+      <c-spec label="featured badge=..."><c-pricing-card featured badge="Lorem ipsum" name="Dolor" price="59" period="/ipsum" text="Dolor sit amet consectetur." features="Lorem ipsum dolor|Sit amet consectetur|Adipiscing elit|Sed do eiusmod" label="Sit amet"></c-pricing-card></c-spec>
+    </c-spec-group>
+
+    <c-spec-group name="c-testimonial, c-team-card, c-value-card, c-process-step">
+      <c-spec label="c-testimonial"><c-testimonial text="Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod tempor." author="Lorem ipsum"></c-testimonial></c-spec>
+      <c-spec label="c-team-card"><c-team-card n="40" role="Lorem ipsum" name="Dolor sit" text="Amet consectetur adipiscing elit."></c-team-card></c-spec>
+      <c-spec label="c-value-card"><c-value-card icon="🎯" title="Lorem ipsum" text="Dolor sit amet consectetur adipiscing."></c-value-card></c-spec>
+      <c-spec label="c-process-step"><c-process-step title="Lorem ipsum" text="Dolor sit amet consectetur adipiscing elit."></c-process-step></c-spec>
+    </c-spec-group>
+  </c-section>
+
+  <c-section>
+    <c-spec-group name="c-portfolio-item (lightbox)">
+      <c-spec label="category n"><c-portfolio-item category="identite" n="10" title="Lorem ipsum" text="Dolor sit amet"></c-portfolio-item></c-spec>
+      <c-spec label="category n"><c-portfolio-item category="social" n="11" title="Dolor sit" text="Amet consectetur"></c-portfolio-item></c-spec>
+    </c-spec-group>
+
+    <c-spec-group name="c-logos">
+      <c-spec label="n count=4"><c-logos n="30" count="4"></c-logos></c-spec>
+    </c-spec-group>
+
+    <c-spec-group name="c-faq" wide>
+      <c-spec label="c-faq-item"><c-faq>
+        <c-faq-item question="Lorem ipsum dolor sit?" answer="Amet consectetur adipiscing elit sed do eiusmod tempor incididunt."></c-faq-item>
+        <c-faq-item question="Sed do eiusmod tempor?" answer="Ut labore et dolore magna aliqua ut enim ad minim veniam."></c-faq-item>
+      </c-faq></c-spec>
+    </c-spec-group>
+
+    <c-spec-group name="c-timeline" wide>
+      <c-spec label="c-timeline-item"><c-timeline>
+        <c-timeline-item year="2024" title="Lorem ipsum" text="Dolor sit amet consectetur adipiscing elit."></c-timeline-item>
+        <c-timeline-item year="2026" title="Dolor sit" text="Amet consectetur adipiscing elit sed do."></c-timeline-item>
+      </c-timeline></c-spec>
+    </c-spec-group>
+
+    <c-spec-group name="c-tabs, c-modal" wide>
+      <c-spec label="c-tabs"><c-tabs>
+        <c-tab label="Lorem"><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p></c-tab>
+        <c-tab label="Ipsum"><p>Sed do eiusmod tempor incididunt ut labore et dolore.</p></c-tab>
+      </c-tabs></c-spec>
+      <c-spec label="c-btn modal=demo-modal"><c-btn tag="button" modal="demo-modal" variant="outline" label="Lorem ipsum"></c-btn></c-spec>
+    </c-spec-group>
+
+    <c-spec-group name="c-form, c-field" wide>
+      <c-spec label="c-form"><c-form title="Lorem ipsum" accent="." submit="Dolor sit" success="Amet consectetur adipiscing elit.">
+        <c-field name="name" label="Text" placeholder="Lorem ipsum" required></c-field>
+        <c-field name="email" type="email" label="Email" placeholder="Dolor sit" required></c-field>
+        <c-field name="subject" type="select" label="Select" placeholder="Amet consectetur" options="Lorem|Ipsum|Dolor"></c-field>
+        <c-field name="message" type="textarea" label="Textarea" placeholder="Adipiscing elit"></c-field>
+      </c-form></c-spec>
+    </c-spec-group>
+
+    <c-spec-group name="c-legal-block" wide>
+      <c-spec label="c-legal-block"><c-legal-block title="Lorem ipsum">
+        <p>Dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore.</p>
+      </c-legal-block></c-spec>
+    </c-spec-group>
+  </c-section>
+
+  <c-section variant="dark">
+    <c-spec-group name="c-stat variant=block animate" wide>
+      <c-grid type="stats">
+        <c-stat variant="block" animate value="22" label="Lorem ipsum"></c-stat>
+        <c-stat variant="block" animate value="100" suffix="%" label="Dolor sit"></c-stat>
+        <c-stat variant="block" animate value="3" label="Amet elit"></c-stat>
+      </c-grid>
+    </c-spec-group>
+  </c-section>
+
+  <c-marquee>
+    <c-stat value="22" label="Lorem ipsum"></c-stat>
+    <c-stat value="100" suffix="%" label="Dolor sit"></c-stat>
+    <c-stat value="3" label="Amet elit"></c-stat>
+  </c-marquee>
+
+  <c-stats-band>
+    <c-stat value="22" label="Lorem ipsum"></c-stat>
+    <c-stat value="100" suffix="%" label="Dolor sit"></c-stat>
+    <c-stat value="3" label="Amet elit"></c-stat>
+  </c-stats-band>
+
+  <c-wave></c-wave>
+
+  <c-section>
+    <c-about-hero n="5" label="Lorem ipsum" title="Dolor sit," accent="amet" after="consectetur." button="Adipiscing elit">
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore.</p>
+      <p>Ut enim ad minim veniam, <strong>quis nostrud exercitation</strong> ullamco laboris nisi ut aliquip.</p>
+    </c-about-hero>
+  </c-section>
+
+  <c-section variant="pale">
+    <c-contact-card title="Lorem ipsum" accent="." note="Dolor sit amet consectetur."></c-contact-card>
+  </c-section>
+
+  <c-newsletter title="Lorem ipsum" accent="dolor" after="?" text="Sit amet consectetur adipiscing elit sed do." label="Email" placeholder="Lorem ipsum" submit="Dolor" success="Amet consectetur adipiscing."></c-newsletter>
+
+  <c-cta title="Lorem ipsum" accent="dolor" after="?" text="Sit amet consectetur adipiscing elit sed do eiusmod." label="Amet elit"></c-cta>
+
+  <c-hero icon="🧠" badge="Lorem ipsum dolor sit" line1="Lorem ipsum" highlight="dolor" line2="sit amet" line3="consectetur" text="Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore." primary="Lorem ipsum" primary-href="#" secondary="Dolor sit amet" secondary-href="#" n="4"></c-hero>
+
+  <c-modal id="demo-modal" title="Lorem ipsum">
+    <p>Dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore.</p>
+    <c-checklist items="Lorem ipsum dolor|Sit amet consectetur"></c-checklist>
+  </c-modal>
+</c-layout>
+<script src="site.config.js"></script>
+<script src="lang/fr.js"></script>
+<script src="lang/en.js"></script>
+<script src="components.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

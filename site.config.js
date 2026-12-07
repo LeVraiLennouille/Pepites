@@ -3,9 +3,29 @@
     url: 'https://example.com',
     favicon: '🚀',
     themeColor: '#2321bc',
+    themeColorDark: '#0e0e1c',
     ogImage: 'https://picsum.photos/1200/630?random=99',
     logo: 'https://picsum.photos/600/400?random=2',
     defaultLang: 'fr',
+    exclude: ['styleguide.html'],
+    sitemap: 'jekyll',
+    outDir: 'dist',
+    business: {
+      type: 'ProfessionalService',
+      telephone: '+33000000000',
+      email: 'contact@example.com',
+      priceRange: '€€',
+      address: { street: '1 rue Lorem', postalCode: '00000', city: 'Lorem', region: 'Ipsum', country: 'FR' },
+      geo: null,
+      hours: [{ days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '09:00', closes: '18:00' }],
+      areaServed: ['FR'],
+      sameAs: []
+    },
+    person: {
+      name: 'Lorem Ipsum',
+      image: 'https://picsum.photos/600/400?random=5',
+      sameAs: []
+    },
     languages: {
       fr: { label: 'FR', locale: 'fr_FR' },
       en: { label: 'EN', locale: 'en_US' }
@@ -21,15 +41,16 @@
       mailto: ''
     },
     pages: {
-    'index.html': { priority: 1.0 },
+    'index.html': { priority: 1.0, schema: ['LocalBusiness'] },
     'services.html': { priority: 0.8 },
-    'a-propos.html': { priority: 0.7 },
+    'a-propos.html': { priority: 0.7, schema: ['Person'] },
     'portfolio.html': { priority: 0.8 },
-    'contact.html': { priority: 0.7 },
+    'contact.html': { priority: 0.7, schema: ['LocalBusiness'] },
     'mentions-legales.html': { priority: 0.3 },
     'cgv.html': { priority: 0.3 },
     'confidentialite.html': { priority: 0.3 },
-    '404.html': { noindex: true }
+    '404.html': { noindex: true },
+    'styleguide.html': { noindex: true }
     }
   };
 

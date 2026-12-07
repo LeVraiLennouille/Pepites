@@ -1,0 +1,19 @@
+url: "https://example.com"
+baseurl: ""
+plugins:
+  - jekyll-sitemap
+exclude:
+  - "build.js"
+  - "package.json"
+  - "package-lock.json"
+  - "README.md"
+  - "node_modules"
+  - "Gemfile"
+  - "Gemfile.lock"
+  - "dist"
+  - "styleguide.html"
+defaults:
+  - scope:
+      path: "404.html"
+    values:
+      sitemap: false

@@ -367,11 +367,17 @@
     "form.sending": "Tempor incididunt…",
     "form.error": "Consectetur adipiscing elit sed do eiusmod tempor incididunt.",
     "form.subject": "Dolor sit amet",
+    "business.description": "Consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua ut enim.",
+    "person.jobTitle": "Elit sed do",
+    "person.description": "Do eiusmod tempor incididunt ut labore et dolore magna aliqua ut enim ad minim veniam quis nostrud exercitation ullamco laboris.",
+    "ui.theme": "Sit",
     "ui.close": "Amet",
     "ui.top": "Adipiscing",
     "ui.prev": "Sed",
     "ui.next": "Eiusmod",
     "ui.language": "Incididunt",
+    "seo.styleguide.title": "Styleguide",
+    "seo.styleguide.description": "Styleguide",
     "seo.index.title": "Ipsum dolor sit",
     "seo.index.description": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna.",
     "seo.services.title": "Amet consectetur adipiscing",
@@ -389,7 +395,10 @@
     "seo.confidentialite.title": "Minim veniam quis",
     "seo.confidentialite.description": "Laboris nisi ut aliquip ex ea commodo consequat duis aute irure dolor in reprehenderit in voluptate velit esse.",
     "seo.404.title": "Nostrud exercitation ullamco",
-    "seo.404.description": "Ex ea commodo consequat duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat."
+    "seo.404.description": "Ex ea commodo consequat duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat.",
+    "ui.langbanner.text": "Cette page est aussi disponible en français.",
+    "ui.langbanner.switch": "Voir en français",
+    "ui.langbanner.close": "Fermer"
   };
 
   if (typeof module !== 'undefined' && module.exports) {

@@ -25,6 +25,14 @@
       }
       return value;
     };
+    const tIn = (target, key) => {
+      const value = dictionary(target)[key];
+      if (value === undefined) {
+        missing.add(`${target}:${key}`);
+        return key;
+      }
+      return value;
+    };
     const prefix = lang === SITE.defaultLang ? '' : '../';
     const langHref = (target, file) => {
       if (target === lang) return build ? file : `${file}${target === SITE.defaultLang ? '' : `?lang=${target}`}`;
@@ -32,7 +40,7 @@
       return `${file}${target === SITE.defaultLang ? '' : `?lang=${target}`}`;
     };
     const to = href => (!build && lang !== SITE.defaultLang && /^[\w-]+\.html$/.test(href || '') ? `${href}?lang=${lang}` : href);
-    return { page, lang, build, t, langHref, to };
+    return { page, lang, build, t, tIn, langHref, to };
   };
 
   const registry = {};
@@ -64,6 +72,11 @@
 
   define('c-back-to-top', (a, inner, ctx) => `<button type="button" class="back-to-top" aria-label="${ctx.t('ui.top')}">↑</button>`);
 
+  define('c-lang-banner', (a, inner, ctx) => Object.keys(SITE.languages)
+    .filter(code => code !== ctx.lang)
+    .map(code => `<div class="lang-banner" data-lang="${code}" role="region" aria-label="${ctx.tIn(code, 'ui.langbanner.text')}"><p lang="${code}">${ctx.tIn(code, 'ui.langbanner.text')}</p>${button({ label: ctx.tIn(code, 'ui.langbanner.switch'), href: ctx.langHref(code, ctx.page), size: 'sm', class: 'lang-banner-link' }, { to: href => href })}<button type="button" class="lang-banner-close" aria-label="${ctx.tIn(code, 'ui.langbanner.close')}">×</button></div>`)
+    .join(''));
+
   define('c-lightbox', (a, inner, ctx) => `<div class="lightbox" role="dialog" aria-modal="true" aria-label="${ctx.t('site.label')}"><button type="button" class="lightbox-close" data-close aria-label="${ctx.t('ui.close')}">×</button><button type="button" class="lightbox-nav lightbox-prev" aria-label="${ctx.t('ui.prev')}">‹</button><figure class="lightbox-figure"><img class="lightbox-image"><figcaption class="lightbox-caption"></figcaption></figure><button type="button" class="lightbox-nav lightbox-next" aria-label="${ctx.t('ui.next')}">›</button></div>`);
 
   define('c-modal', (a, inner, ctx) => `<div class="modal" id="${a.id}" role="dialog" aria-modal="true" aria-labelledby="${a.id}-title"><div class="modal-backdrop" data-close></div><div class="card modal-dialog"><button type="button" class="modal-close" data-close aria-label="${ctx.t('ui.close')}">×</button><h3 id="${a.id}-title">${a.title}</h3>${inner}</div></div>`);
@@ -75,7 +88,7 @@
     const switcher = languages.length > 1
       ? `<div class="lang-switch" role="group" aria-label="${ctx.t('ui.language')}">${languages.map(code => `<a href="${ctx.langHref(code, ctx.page)}" hreflang="${code}" lang="${code}"${code === ctx.lang ? ' class="is-active" aria-current="true"' : ''}>${SITE.languages[code].label}</a>`).join('')}</div>`
       : '';
-    return `<nav class="nav" role="navigation" aria-label="${ctx.t('site.label')}"><div class="nav-inner"><a href="${ctx.to('index.html')}" class="nav-logo">${img(2)}</a><div class="nav-links">${links}${link(SITE.cta, 'nav-cta')}</div>${switcher}<button type="button" class="nav-burger" aria-label="${ctx.t('site.label')}"><span></span><span></span><span></span></button></div></nav><div class="mobile-menu">${links}${link(SITE.cta)}</div>`;
+    return `<nav class="nav" role="navigation" aria-label="${ctx.t('site.label')}"><div class="nav-inner"><a href="${ctx.to('index.html')}" class="nav-logo">${img(2)}</a><div class="nav-links">${links}${link(SITE.cta, 'nav-cta')}</div><div class="nav-tools">${switcher}<button type="button" class="theme-toggle" aria-label="${ctx.t('ui.theme')}" aria-pressed="false"></button></div><button type="button" class="nav-burger" aria-label="${ctx.t('site.label')}"><span></span><span></span><span></span></button></div></nav><div class="mobile-menu">${links}${link(SITE.cta)}</div>`;
   });
 
   define('c-footer', (a, inner, ctx) => {
@@ -128,7 +141,13 @@
 
   define('c-legal-block', (a, inner) => `<div class="legal-block reveal"><h3>${a.title}</h3>${inner}</div>`);
 
-  define('c-layout', (a, inner) => `${a.loader === 'false' ? '' : '<c-loader></c-loader>'}<c-cursor></c-cursor><c-nav></c-nav><main>${inner}</main><c-footer></c-footer><c-back-to-top></c-back-to-top>${inner.includes('<c-portfolio-item') ? '<c-lightbox></c-lightbox>' : ''}`);
+  define('c-spec-group', (a, inner) => `<section class="spec-group"><h3 class="spec-title"><code>${a.name}</code></h3><div class="spec-grid${a.wide === undefined ? '' : ' spec-grid--wide'}">${inner}</div></section>`);
+
+  define('c-spec', (a, inner) => `<figure class="spec"><div class="spec-demo">${inner}</div><figcaption><code>${a.label}</code></figcaption></figure>`);
+
+  define('c-swatch', a => `<div class="swatch" data-swatch="${a.token}"><span>--color-${a.token}</span></div>`);
+
+  define('c-layout', (a, inner) => `${a.loader === 'false' ? '' : '<c-loader></c-loader>'}<c-cursor></c-cursor><c-nav></c-nav><main>${inner}</main><c-footer></c-footer><c-lang-banner></c-lang-banner><c-back-to-top></c-back-to-top>${inner.includes('<c-portfolio-item') ? '<c-lightbox></c-lightbox>' : ''}`);
 
   define('c-section', (a, inner) => `<section${attr('id', a.id)} class="${cx('section', a.variant && `section--${a.variant}`)}"><div class="${cx('section-inner', 'narrow' in a && 'section-inner--narrow')}">${inner}</div></section>`);
 
@@ -224,9 +243,53 @@
     return output;
   };
 
+  const THEME_BOOT = "try{var t=localStorage.getItem('theme');if(!t){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.dataset.theme=t}catch(e){}";
+
   const baseUrl = () => SITE.url.replace(/\/$/, '');
   const pageUrl = (lang, file) => `${baseUrl()}/${lang === SITE.defaultLang ? '' : `${lang}/`}${file === 'index.html' ? '' : file}`;
   const pageTitle = ctx => ctx.t(`seo.${ctx.page.replace(/\.html$/, '')}.title`);
+
+  const compact = object => Object.fromEntries(Object.entries(object).filter(([, value]) => value !== undefined && value !== null && value !== '' && !(Array.isArray(value) && !value.length)));
+
+  const localBusiness = (ctx, base) => {
+    const business = SITE.business;
+    return compact({
+      '@type': business.type,
+      '@id': `${base}/#localbusiness`,
+      name: ctx.t('site.name'),
+      description: ctx.t('business.description'),
+      url: `${base}/`,
+      image: SITE.ogImage,
+      logo: SITE.logo,
+      telephone: business.telephone,
+      email: business.email,
+      priceRange: business.priceRange,
+      address: compact({
+        '@type': 'PostalAddress',
+        streetAddress: business.address.street,
+        postalCode: business.address.postalCode,
+        addressLocality: business.address.city,
+        addressRegion: business.address.region,
+        addressCountry: business.address.country
+      }),
+      geo: business.geo ? { '@type': 'GeoCoordinates', latitude: business.geo.latitude, longitude: business.geo.longitude } : undefined,
+      openingHoursSpecification: business.hours.map(hours => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: hours.days, opens: hours.opens, closes: hours.closes })),
+      areaServed: business.areaServed,
+      sameAs: business.sameAs
+    });
+  };
+
+  const person = (ctx, base) => compact({
+    '@type': 'Person',
+    '@id': `${base}/#person`,
+    name: SITE.person.name,
+    jobTitle: ctx.t('person.jobTitle'),
+    description: ctx.t('person.description'),
+    image: SITE.person.image,
+    url: pageUrl(ctx.lang, ctx.page),
+    worksFor: { '@id': `${base}/#organization` },
+    sameAs: SITE.person.sameAs
+  });
 
   const structuredData = (ctx, html) => {
     const base = baseUrl();
@@ -243,6 +306,9 @@
         ]
       });
     }
+    const schema = (SITE.pages[ctx.page] || {}).schema || [];
+    if (schema.includes('LocalBusiness')) graph.push(localBusiness(ctx, base));
+    if (schema.includes('Person')) graph.push(person(ctx, base));
     const questions = [...html.matchAll(/<c-faq-item((?:\s+[\w-]+(?:="[^"]*")?)*)\s*>/g)].map(match => parseAttrs(match[1]));
     if (questions.length) {
       graph.push({
@@ -262,6 +328,7 @@
     const favicon = `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">${SITE.favicon}</text></svg>`)}`;
     const codes = Object.keys(SITE.languages);
     return [
+      `<script>${THEME_BOOT}</script>`,
       `<title>${title}</title>`,
       `<meta name="description" content="${description}">`,
       page.noindex ? '<meta name="robots" content="noindex">' : '',
@@ -270,6 +337,7 @@
       `<link rel="alternate" hreflang="x-default" href="${pageUrl(SITE.defaultLang, ctx.page)}">`,
       `<link rel="icon" href="${favicon}">`,
       `<meta name="theme-color" content="${SITE.themeColor}">`,
+      `<meta name="theme-color" content="${SITE.themeColorDark}" media="(prefers-color-scheme: dark)">`,
       '<meta property="og:type" content="website">',
       `<meta property="og:site_name" content="${ctx.t('site.name')}">`,
       `<meta property="og:title" content="${title}">`,

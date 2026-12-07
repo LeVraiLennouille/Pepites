@@ -4,6 +4,49 @@ document.addEventListener('DOMContentLoaded', () => {
     set: key => { try { sessionStorage.setItem(key, '1'); } catch (error) { return null; } }
   };
 
+  const local = {
+    get: key => { try { return localStorage.getItem(key); } catch (error) { return null; } },
+    set: (key, value) => { try { localStorage.setItem(key, value); } catch (error) { return null; } }
+  };
+
+  const colorScheme = window.matchMedia('(prefers-color-scheme: dark)');
+  const applyTheme = theme => {
+    document.documentElement.dataset.theme = theme;
+    document.querySelectorAll('.theme-toggle').forEach(button => button.setAttribute('aria-pressed', theme === 'dark'));
+  };
+  applyTheme(local.get('theme') || (colorScheme.matches ? 'dark' : 'light'));
+  document.querySelectorAll('.theme-toggle').forEach(button => {
+    button.addEventListener('click', () => {
+      const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      local.set('theme', next);
+      applyTheme(next);
+    });
+  });
+  colorScheme.addEventListener('change', event => {
+    if (!local.get('theme')) applyTheme(event.matches ? 'dark' : 'light');
+  });
+
+  document.querySelectorAll('.lang-switch a').forEach(link => {
+    link.addEventListener('click', () => local.set('lang-choice', link.lang));
+  });
+
+  const offers = [...document.querySelectorAll('.lang-banner')];
+  if (offers.length && !local.get('lang-choice')) {
+    const current = document.documentElement.lang;
+    const preferred = (navigator.languages || [navigator.language])
+      .map(code => code.slice(0, 2).toLowerCase())
+      .find(code => code === current || offers.some(offer => offer.dataset.lang === code));
+    const banner = offers.find(offer => offer.dataset.lang === preferred);
+    if (banner) {
+      banner.classList.add('is-visible');
+      banner.querySelector('.lang-banner-close').addEventListener('click', () => {
+        local.set('lang-choice', current);
+        banner.classList.remove('is-visible');
+      });
+      banner.querySelector('.lang-banner-link').addEventListener('click', () => local.set('lang-choice', banner.dataset.lang));
+    }
+  }
+
   const loader = document.querySelector('.loader');
   if (loader) {
     if (store.get('visited')) {

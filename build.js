@@ -3,7 +3,12 @@ const path = require('path');
 const { SITE, createContext, resolve, expand, headTags, pageUrl, missing } = require('./components.js');
 
 const root = __dirname;
-const dist = path.join(root, 'dist');
+const outName = SITE.outDir || 'dist';
+if (!/^[\w-]+$/.test(outName)) {
+  throw new Error(`outDir doit être un nom de dossier simple, reçu : ${outName}`);
+}
+const dist = path.join(root, outName);
+const useJekyll = SITE.sitemap !== 'build';
 const today = new Date().toISOString().slice(0, 10);
 const languages = Object.keys(SITE.languages);
 
@@ -11,7 +16,7 @@ fs.rmSync(dist, { recursive: true, force: true });
 fs.mkdirSync(dist);
 
 const pages = fs.readdirSync(root)
-  .filter(file => file.endsWith('.html'))
+  .filter(file => file.endsWith('.html') && !(SITE.exclude || []).includes(file))
   .sort((a, b) => (a === 'index.html' ? -1 : b === 'index.html' ? 1 : a.localeCompare(b)));
 
 languages.forEach(lang => {
@@ -47,33 +52,57 @@ languages.forEach(lang => {
 
 ['style.css', 'script.js'].forEach(file => fs.copyFileSync(path.join(root, file), path.join(dist, file)));
 
-const entries = [];
-pages.filter(file => !(SITE.pages[file] || {}).noindex).forEach(file => {
-  const { priority } = SITE.pages[file] || {};
-  languages.forEach(lang => {
-    entries.push([
-      '  <url>',
-      `    <loc>${pageUrl(lang, file)}</loc>`,
-      `    <lastmod>${today}</lastmod>`,
-      priority === undefined ? '' : `    <priority>${priority.toFixed(1)}</priority>`,
-      ...languages.map(code => `    <xhtml:link rel="alternate" hreflang="${code}" href="${pageUrl(code, file)}"/>`),
-      '  </url>'
-    ].filter(Boolean).join('\n'));
+const site = new URL(SITE.url);
+const base = SITE.url.replace(/\/$/, '');
+const quote = value => JSON.stringify(value);
+
+const jekyllConfig = ({ exclude, noindex }) => [
+  `url: ${quote(site.origin)}`,
+  `baseurl: ${quote(site.pathname.replace(/\/$/, ''))}`,
+  'plugins:',
+  '  - jekyll-sitemap',
+  exclude.length ? `exclude:\n${exclude.map(item => `  - ${quote(item)}`).join('\n')}` : '',
+  noindex.length ? `defaults:\n${noindex.map(file => `  - scope:\n      path: ${quote(file)}\n    values:\n      sitemap: false`).join('\n')}` : ''
+].filter(Boolean).join('\n') + '\n';
+
+const hiddenPages = pages.filter(file => (SITE.pages[file] || {}).noindex);
+
+if (useJekyll) {
+  const distNoindex = hiddenPages.flatMap(file => languages.map(lang => (lang === SITE.defaultLang ? file : `${lang}/${file}`)));
+  fs.writeFileSync(path.join(dist, '_config.yml'), jekyllConfig({ exclude: [], noindex: distNoindex }));
+  fs.writeFileSync(path.join(root, '_config.yml'), jekyllConfig({
+    exclude: ['build.js', 'package.json', 'package-lock.json', 'README.md', 'node_modules', 'Gemfile', 'Gemfile.lock', outName, ...(SITE.exclude || [])],
+    noindex: hiddenPages
+  }));
+} else {
+  fs.writeFileSync(path.join(dist, '.nojekyll'), '');
+  const entries = [];
+  pages.filter(file => !(SITE.pages[file] || {}).noindex).forEach(file => {
+    const { priority } = SITE.pages[file] || {};
+    languages.forEach(lang => {
+      entries.push([
+        '  <url>',
+        `    <loc>${pageUrl(lang, file)}</loc>`,
+        `    <lastmod>${today}</lastmod>`,
+        priority === undefined ? '' : `    <priority>${priority.toFixed(1)}</priority>`,
+        ...languages.map(code => `    <xhtml:link rel="alternate" hreflang="${code}" href="${pageUrl(code, file)}"/>`),
+        '  </url>'
+      ].filter(Boolean).join('\n'));
+    });
   });
-});
+  fs.writeFileSync(path.join(dist, 'sitemap.xml'), [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
+    ...entries,
+    '</urlset>',
+    ''
+  ].join('\n'));
+}
 
-fs.writeFileSync(path.join(dist, 'sitemap.xml'), [
-  '<?xml version="1.0" encoding="UTF-8"?>',
-  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
-  ...entries,
-  '</urlset>',
-  ''
-].join('\n'));
-
-fs.writeFileSync(path.join(dist, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE.url.replace(/\/$/, '')}/sitemap.xml\n`);
+fs.writeFileSync(path.join(dist, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${base}/sitemap.xml\n`);
 
 if (missing.size) {
   console.warn(`Clés de traduction manquantes :\n${[...missing].join('\n')}`);
 }
 
-console.log(`${pages.length} pages x ${languages.length} langues générées dans dist/ (${entries.length} URL dans le sitemap)`);
+console.log(`${pages.length} pages x ${languages.length} langues générées dans ${outName}/ (sitemap : ${useJekyll ? 'Jekyll, généré au déploiement' : 'sitemap.xml généré par le build'})`);

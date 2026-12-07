@@ -367,11 +367,17 @@
     "form.sending": "Laboris nisi…",
     "form.error": "Minim veniam quis nostrud exercitation ullamco laboris nisi.",
     "form.subject": "Ut enim ad",
+    "business.description": "Minim veniam quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat duis aute.",
+    "person.jobTitle": "Quis nostrud exercitation",
+    "person.description": "Exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat duis aute irure dolor in reprehenderit in voluptate velit esse.",
+    "ui.theme": "Enim",
     "ui.close": "Ad",
     "ui.top": "Veniam",
     "ui.prev": "Nostrud",
     "ui.next": "Ullamco",
     "ui.language": "Nisi",
+    "seo.styleguide.title": "Styleguide",
+    "seo.styleguide.description": "Styleguide",
     "seo.index.title": "Aliqua ut enim",
     "seo.index.description": "Magna aliqua ut enim ad minim veniam quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.",
     "seo.services.title": "Ad minim veniam",
@@ -389,7 +395,10 @@
     "seo.confidentialite.title": "Dolor in reprehenderit",
     "seo.confidentialite.description": "Esse cillum dolore eu fugiat nulla pariatur lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod.",
     "seo.404.title": "In voluptate velit",
-    "seo.404.description": "Fugiat nulla pariatur lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore."
+    "seo.404.description": "Fugiat nulla pariatur lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore.",
+    "ui.langbanner.text": "This page is also available in English.",
+    "ui.langbanner.switch": "View in English",
+    "ui.langbanner.close": "Close"
   };
 
   if (typeof module !== 'undefined' && module.exports) {
