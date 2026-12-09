@@ -377,6 +377,7 @@
     "ui.theme": "Thème sombre",
     "ui.close": "Fermer",
     "ui.top": "Retour en haut de la page",
+    "ui.top.short": "Retour en haut",
     "ui.prev": "Réalisation précédente",
     "ui.next": "Réalisation suivante",
     "ui.language": "Langue",

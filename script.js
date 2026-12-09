@@ -84,18 +84,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  const cursor = document.querySelector('.cursor-blob');
-  if (cursor && window.matchMedia('(pointer: fine)').matches) {
-    document.addEventListener('mousemove', e => {
-      cursor.style.left = e.clientX + 'px';
-      cursor.style.top = e.clientY + 'px';
-    });
-    document.querySelectorAll('a, button, .service-card, .portfolio-item, .testimonial-card').forEach(el => {
-      el.addEventListener('mouseenter', () => cursor.classList.add('hovering'));
-      el.addEventListener('mouseleave', () => cursor.classList.remove('hovering'));
-    });
-  }
-
   const nav = document.querySelector('.nav');
   const backToTop = document.querySelector('.back-to-top');
   const onScroll = () => {

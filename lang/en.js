@@ -377,6 +377,7 @@
     "ui.theme": "Dark theme",
     "ui.close": "Close",
     "ui.top": "Back to top of page",
+    "ui.top.short": "Back to top",
     "ui.prev": "Previous project",
     "ui.next": "Next project",
     "ui.language": "Language",

@@ -96,7 +96,7 @@ Règles à respecter :
 - Toujours écrire la balise fermante : `<c-btn …></c-btn>`, jamais `<c-btn … />`.
 - Les scripts se chargent dans cet ordre, en fin de `<body>`, après `</c-layout>` : `site.config.js`, un fichier `lang/xx.js` par langue, `components.js`, puis `script.js`.
 - Les composants peuvent être imbriqués, y compris un composant dans un composant du même type (une grille dans une grille). Ceux qui acceptent du contenu à l'intérieur sont signalés « avec contenu » dans le catalogue.
-- Un attribut sans valeur compte comme activé (par exemple `arrow`, `narrow`, `featured`, `required`).
+- Un attribut sans valeur compte comme activé (par exemple `narrow`, `featured`, `required`).
 - L'attribut `reveal` active l'animation d'apparition au scroll : `reveal=""` (sans délai) ou `reveal="1"` à `reveal="4"` (délai progressif).
 - Le `<head>` des pages sources ne contient que le strict minimum. Le titre, la description, le favicon, les balises Open Graph et les données structurées sont générés.
 - Dans les textes des fichiers de langue, évite le guillemet droit `"` : il casserait les attributs HTML. Utilise `«` `»` ou `’`.
@@ -326,7 +326,7 @@ Pour vérifier le résultat, copie l'URL d'une page publiée dans l'outil « Tes
 
 | Composant | Attributs | Rôle |
 | --- | --- | --- |
-| `<c-layout>` | `loader="false"` pour retirer le loader | Enveloppe la page : loader, curseur, menu, `<main>`, footer, bouton « retour en haut » et lightbox (si la page contient des réalisations). Avec contenu. |
+| `<c-layout>` | `loader="false"` pour retirer le loader | Enveloppe la page : loader, menu, `<main>`, footer, bouton « retour en haut » et lightbox (si la page contient des réalisations). Avec contenu. |
 | `<c-section>` | `variant="pale"` ou `"dark"`, `narrow`, `id` | Section avec conteneur centré. `narrow` réduit la largeur (pages légales). Avec contenu. |
 | `<c-grid>` | `type` : `services`, `process`, `portfolio`, `values`, `stats`, `pricing`, `team`, `contact`, `fields` | Grille responsive. Avec contenu. |
 | `<c-row>` | `type` : `chips`, `filters`, `slider`, `actions` ; `reveal` | Rangée flexible. `slider` est une rangée défilante. Avec contenu. |
@@ -349,7 +349,7 @@ Pour vérifier le résultat, copie l'URL d'une page publiée dans l'outil « Tes
 
 | Composant | Attributs | Rôle |
 | --- | --- | --- |
-| `<c-btn>` | `label`, `href`, `variant` : `primary`, `secondary`, `outline` ; `size` : `sm`, `filter` ; `tag="button"`, `type`, `filter`, `modal`, `class`, `arrow`, `reveal` | Bouton ou lien-bouton. |
+| `<c-btn>` | `label`, `href`, `variant` : `primary`, `secondary`, `outline` ; `size` : `sm`, `filter` ; `tag="button"`, `type`, `filter`, `modal`, `class`, `reveal` | Bouton ou lien-bouton. |
 | `<c-service-card>` | `icon`, `title`, `text`, `label`, `href`, `size="lg"`, `action="button"`, `reveal` | Carte de service. `size="lg"` et `action="button"` donnent la version détaillée. |
 | `<c-pricing-card>` | `name`, `price`, `period`, `text`, `features`, `label`, `href`, `featured`, `badge`, `currency`, `reveal` | Offre tarifaire. `features` est une liste séparée par `\|`. `featured` met l'offre en avant. |
 | `<c-testimonial>` | `text`, `author`, `reveal` | Avis client avec étoiles. |
@@ -389,7 +389,7 @@ Pour vérifier le résultat, copie l'URL d'une page publiée dans l'outil « Tes
 
 ### Éléments globaux (utilisés par `<c-layout>`)
 
-`<c-loader>`, `<c-cursor>`, `<c-nav>`, `<c-footer>`, `<c-back-to-top>` et `<c-lightbox>` sont déjà inclus dans `<c-layout>`. Il n'est pas nécessaire de les écrire dans les pages.
+`<c-loader>`, `<c-nav>`, `<c-footer>`, `<c-back-to-top>` et `<c-lightbox>` sont déjà inclus dans `<c-layout>`. Il n'est pas nécessaire de les écrire dans les pages.
 
 ## Guide de style
 
@@ -533,7 +533,6 @@ Gérés par `script.js` :
 - Thème clair / sombre : préférence du système, bascule manuelle et mémorisation.
 - Bandeau de proposition de langue selon la langue du navigateur.
 - Transition en fondu entre les pages (désactivée si le visiteur préfère les animations réduites).
-- Curseur personnalisé sur les appareils à souris.
 - Barre de navigation qui change d'aspect au scroll, et bouton « retour en haut » qui apparaît après 600 px.
 - Menu mobile (bouton burger) sous 900 px, fermé par Échap.
 - Apparition progressive des éléments `.reveal` au scroll.

@@ -61,19 +61,16 @@
     const tag = a.tag || 'a';
     const classes = cx('btn', `btn-${a.variant || 'primary'}`, a.size && `btn-${a.size}`, reveal(a.reveal), a.class);
     const href = tag === 'a' ? attr('href', ctx.to(a.href || '#')) : attr('type', a.type || 'button');
-    const arrow = 'arrow' in a ? ' <span class="arrow">→</span>' : '';
-    return `<${tag}${attr('class', classes)}${href}${attr('data-filter', a.filter)}${attr('data-modal', a.modal)}>${a.label}${arrow}</${tag}>`;
+    return `<${tag}${attr('class', classes)}${href}${attr('data-filter', a.filter)}${attr('data-modal', a.modal)}>${a.label}</${tag}>`;
   };
 
   let uid = 0;
 
   define('c-loader', () => `<div class="loader" aria-hidden="true"><div class="loader-text">${img(1, ' class="loader-logo"')}</div><div class="loader-bar"><div class="loader-bar-fill"></div></div></div>`);
 
-  define('c-cursor', () => '<div class="cursor-blob" aria-hidden="true"></div>');
-
   const themeButton = ctx => `<button type="button" class="theme-toggle" aria-label="${ctx.t('ui.theme')}" aria-pressed="false"></button>`;
   const motionButton = ctx => `<button type="button" class="motion-toggle" aria-label="${ctx.t('ui.motion')}" aria-pressed="false"></button>`;
-  const topButton = ctx => `<button type="button" class="back-to-top" aria-label="${ctx.t('ui.top')}">↑</button>`;
+  const topButton = ctx => `<button type="button" class="back-to-top" aria-label="${ctx.t('ui.top')}">${ctx.t('ui.top.short')}</button>`;
   define('c-back-to-top', (a, inner, ctx) => topButton(ctx));
 
   define('c-lang-banner', (a, inner, ctx) => Object.keys(SITE.languages)
@@ -110,8 +107,8 @@
 
   define('c-section-head', a => `<div class="section-head reveal${a.align ? ` section-head--${a.align}` : ''}"><span class="section-label">${a.label}</span><h2 class="section-title">${heading(a)}</h2>${a.text ? `<p class="section-desc">${a.text}</p>` : ''}</div>`);
 
-  define('c-pepite-cta', (a, inner, ctx) => `<div class="card pepite-cta reveal"><div class="pepite-cta-logo"><img src="${ctx.asset('pepite.svg')}" alt="" width="190" height="68" loading="lazy"></div><div class="pepite-cta-body"><h2>${heading(a)}</h2><p>${a.text}</p>${button({ label: a.label, href: a.href || 'a-propos.html#pepite', arrow: '' }, ctx)}</div></div>`);
-  define('c-cta', (a, inner, ctx) => `<section class="cta-section"><h2 class="reveal">${heading(a)}</h2><p class="reveal reveal-delay-1">${a.text}</p>${button({ label: a.label, href: a.href || 'contact.html', arrow: '', reveal: '2' }, ctx)}</section>`);
+  define('c-pepite-cta', (a, inner, ctx) => `<div class="card pepite-cta reveal"><div class="pepite-cta-logo"><img src="${ctx.asset('pepite.svg')}" alt="" width="190" height="68" loading="lazy"></div><div class="pepite-cta-body"><h2>${heading(a)}</h2><p>${a.text}</p>${button({ label: a.label, href: a.href || 'a-propos.html#pepite' }, ctx)}</div></div>`);
+  define('c-cta', (a, inner, ctx) => `<section class="cta-section"><h2 class="reveal">${heading(a)}</h2><p class="reveal reveal-delay-1">${a.text}</p>${button({ label: a.label, href: a.href || 'contact.html', reveal: '2' }, ctx)}</section>`);
 
   define('c-marquee', (a, inner, ctx) => `<section class="stats-bar" aria-label="${ctx.t('ui.stats')}"><div class="stats-track">${inner}${`<div class="stats-dup" aria-hidden="true">${inner}</div>`.repeat(3)}</div></section>`);
 
@@ -127,7 +124,7 @@
 
   define('c-service-card', (a, inner, ctx) => {
     const action = a.action === 'button'
-      ? button({ label: a.label, href: a.href, variant: 'outline', size: 'sm', arrow: '' }, ctx)
+      ? button({ label: a.label, href: a.href, variant: 'outline', size: 'sm' }, ctx)
       : `<a href="${ctx.to(a.href)}" class="service-link">${a.label} <span class="arrow">→</span></a>`;
     return `<article class="${cx('card', 'service-card', a.size && `service-card--${a.size}`, reveal(a.reveal))}"><div class="service-icon" aria-hidden="true">${a.icon}</div><h3>${a.title}</h3><p>${a.text}</p>${action}</article>`;
   });
@@ -152,7 +149,7 @@
 
   define('c-swatch', a => `<div class="swatch" data-swatch="${a.token}"><span>--color-${a.token}</span></div>`);
 
-  define('c-layout', (a, inner, ctx) => `<a class="skip-link" href="#main">${ctx.t('ui.skip')}</a>${a.loader === 'false' ? '' : '<c-loader></c-loader>'}<c-cursor></c-cursor><c-nav></c-nav><main id="main" tabindex="-1">${inner}</main><c-footer></c-footer><c-lang-banner></c-lang-banner>${inner.includes('<c-portfolio-item') ? '<c-lightbox></c-lightbox>' : ''}`);
+  define('c-layout', (a, inner, ctx) => `<a class="skip-link" href="#main">${ctx.t('ui.skip')}</a>${a.loader === 'false' ? '' : '<c-loader></c-loader>'}<c-nav></c-nav><main id="main" tabindex="-1">${inner}</main><c-footer></c-footer><c-lang-banner></c-lang-banner>${inner.includes('<c-portfolio-item') ? '<c-lightbox></c-lightbox>' : ''}`);
 
   define('c-section', (a, inner) => `<section${attr('id', a.id)} class="${cx('section', a.variant && `section--${a.variant}`)}"><div class="${cx('section-inner', 'narrow' in a && 'section-inner--narrow')}">${inner}</div></section>`);
 
@@ -170,16 +167,16 @@
     return `<div class="tabs reveal"><div class="tab-list" role="tablist">${tabs}</div>${panels}</div>`;
   });
 
-  define('c-hero', (a, inner, ctx) => `<header class="hero"><div class="hero-inner"><div class="hero-content"><div class="hero-badge"><span class="emoji" aria-hidden="true">${a.icon}</span> ${a.badge}</div><h1><span class="line">${a.line1}</span><span class="line"><span class="highlight text-accent">${a.highlight}</span> ${a.line2}</span><span class="line">${a.line3}<span class="text-accent">.</span></span></h1><p class="hero-text">${a.text}</p><div class="hero-buttons">${button({ label: a.primary, href: a['primary-href'], arrow: '' }, ctx)}${button({ label: a.secondary, href: a['secondary-href'], variant: 'outline' }, ctx)}</div></div><div class="hero-visual"><div class="hero-img-wrapper">${img(a.n, ' width="420" height="500" loading="eager"')}</div><div class="hero-deco hero-deco--dot" aria-hidden="true"></div><div class="hero-deco hero-deco--blob" aria-hidden="true"></div><div class="hero-deco hero-deco--ring" aria-hidden="true"></div><svg class="deco-squiggle deco-squiggle--wave" aria-hidden="true" focusable="false" viewBox="0 0 80 80"><path class="draw-in" d="M10 40 Q25 10 40 40 Q55 70 70 40"/></svg><svg class="deco-squiggle deco-squiggle--cross float" aria-hidden="true" focusable="false" viewBox="0 0 60 60"><circle cx="30" cy="30" r="8"/><path d="M30 10 L30 50 M10 30 L50 30"/></svg></div></div></header>`);
+  define('c-hero', (a, inner, ctx) => `<header class="hero"><div class="hero-inner"><div class="hero-content"><div class="hero-badge"><span class="emoji" aria-hidden="true">${a.icon}</span> ${a.badge}</div><h1><span class="line">${a.line1}</span><span class="line"><span class="highlight text-accent">${a.highlight}</span> ${a.line2}</span><span class="line">${a.line3}<span class="text-accent">.</span></span></h1><p class="hero-text">${a.text}</p><div class="hero-buttons">${button({ label: a.primary, href: a['primary-href'] }, ctx)}${button({ label: a.secondary, href: a['secondary-href'], variant: 'outline' }, ctx)}</div></div><div class="hero-visual"><div class="hero-img-wrapper">${img(a.n, ' width="420" height="500" loading="eager"')}</div><div class="hero-deco hero-deco--dot" aria-hidden="true"></div><div class="hero-deco hero-deco--blob" aria-hidden="true"></div><div class="hero-deco hero-deco--ring" aria-hidden="true"></div><svg class="deco-squiggle deco-squiggle--wave" aria-hidden="true" focusable="false" viewBox="0 0 80 80"><path class="draw-in" d="M10 40 Q25 10 40 40 Q55 70 70 40"/></svg><svg class="deco-squiggle deco-squiggle--cross float" aria-hidden="true" focusable="false" viewBox="0 0 60 60"><circle cx="30" cy="30" r="8"/><path d="M30 10 L30 50 M10 30 L50 30"/></svg></div></div></header>`);
 
-  define('c-about-hero', (a, inner, ctx) => `<div class="about-hero reveal"><div class="about-img">${img(a.n, ' width="600" height="500" loading="lazy"')}</div><div class="about-text"><span class="section-label">${a.label}</span><h2>${heading(a)}</h2>${inner}${button({ label: a.button, href: a.href || 'contact.html', arrow: '' }, ctx)}</div></div>`);
+  define('c-about-hero', (a, inner, ctx) => `<div class="about-hero reveal"><div class="about-img">${img(a.n, ' width="600" height="500" loading="lazy"')}</div><div class="about-text"><span class="section-label">${a.label}</span><h2>${heading(a)}</h2>${inner}${button({ label: a.button, href: a.href || 'contact.html' }, ctx)}</div></div>`);
 
   const contactDetail = ([icon, label, text]) => `<div class="contact-detail"><div class="contact-detail-icon" aria-hidden="true">${icon}</div><div class="contact-detail-text"><strong>${label}</strong>${text}</div></div>`;
   const socialLink = (name, ctx) => `<a href="#" class="social-link" aria-label="${name.charAt(0).toUpperCase() + name.slice(1)}"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="${ICONS[name]}"/></svg></a>`;
 
   define('c-contact-card', (a, inner, ctx) => `<div class="contact-wrap reveal"><div class="card contact-info"><h3>${a.title}<span class="text-accent">${a.accent}</span></h3>${SITE.contact.map(([icon, label, text]) => contactDetail([icon, ctx.t(label), ctx.t(text)])).join('')}<hr class="divider"><p class="contact-note">${a.note}</p><div class="contact-socials">${SITE.socials.map(name => socialLink(name, ctx)).join('')}</div></div></div>`);
 
-  const form = (a, fields, ctx, modifier = '', note = '') => `<form class="${cx('form', modifier)}" novalidate${attr('data-endpoint', SITE.form.endpoint)}${attr('data-mailto', SITE.form.mailto)} data-subject="${ctx.t('form.subject')}" data-required="${ctx.t('form.required')}" data-invalid="${ctx.t('form.invalid')}" data-sending="${ctx.t('form.sending')}"><input class="visually-hidden" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">${modifier ? '' : `<div class="form-summary" role="alert" tabindex="-1" hidden><p>${ctx.t('form.summary')}</p><ul></ul></div>`}${fields}${button({ tag: 'button', type: 'submit', label: a.submit, arrow: '' }, ctx)}${note ? `<p class="form-note">${ctx.t(note)} <a href="${ctx.to('confidentialite.html')}">${ctx.t('ui.privacy')}</a></p>` : ''}<p class="form-error" role="alert">${ctx.t('form.error')}</p><p class="form-success" role="status">${a.success}</p></form>`;
+  const form = (a, fields, ctx, modifier = '', note = '') => `<form class="${cx('form', modifier)}" novalidate${attr('data-endpoint', SITE.form.endpoint)}${attr('data-mailto', SITE.form.mailto)} data-subject="${ctx.t('form.subject')}" data-required="${ctx.t('form.required')}" data-invalid="${ctx.t('form.invalid')}" data-sending="${ctx.t('form.sending')}"><input class="visually-hidden" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">${modifier ? '' : `<div class="form-summary" role="alert" tabindex="-1" hidden><p>${ctx.t('form.summary')}</p><ul></ul></div>`}${fields}${button({ tag: 'button', type: 'submit', label: a.submit }, ctx)}${note ? `<p class="form-note">${ctx.t(note)} <a href="${ctx.to('confidentialite.html')}">${ctx.t('ui.privacy')}</a></p>` : ''}<p class="form-error" role="alert">${ctx.t('form.error')}</p><p class="form-success" role="status">${a.success}</p></form>`;
 
   define('c-form', (a, inner, ctx) => `<div class="card form-card reveal"><h3>${heading(a)}</h3>${form(a, inner, ctx, '', 'form.privacy.contact')}</div>`);
 
@@ -205,7 +202,7 @@
   define('c-pricing-card', (a, inner, ctx) => {
     const featured = 'featured' in a;
     const features = list(a.features).map(item => `<li>${item}</li>`).join('');
-    const action = button({ label: a.label, href: a.href || 'contact.html', variant: featured ? 'primary' : 'outline', arrow: '' }, ctx);
+    const action = button({ label: a.label, href: a.href || 'contact.html', variant: featured ? 'primary' : 'outline' }, ctx);
     return `<div class="${cx('card', 'pricing-card', featured && 'pricing-card--featured', reveal(a.reveal) || 'reveal')}">${a.badge ? `<span class="pricing-badge">${a.badge}</span>` : ''}<h3 class="pricing-name">${a.name}</h3><div class="pricing-price"><span class="pricing-currency">${a.currency || '€'}</span>${a.price}<span class="pricing-period">${a.period}</span></div><p class="pricing-text">${a.text}</p><ul class="checklist">${features}</ul>${action}</div>`;
   });
 
