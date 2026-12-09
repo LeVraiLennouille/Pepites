@@ -46,7 +46,7 @@ Une connexion internet est nécessaire pour afficher les images (`picsum.photos`
 | `index.html` | Accueil : héros, bandeau défilant, services, avis, logos clients, newsletter, appel à l'action |
 | `services.html` | Services détaillés, étapes de travail, tarifs |
 | `portfolio.html` | Bandeau de chiffres et réalisations avec filtres et lightbox |
-| `a-propos.html` | Présentation, chiffres animés, valeurs, section PÉPITE (onglets et modale), frise, équipe, outils |
+| `a-propos.html` | Présentation, chiffres animés, valeurs, section PÉPITE (onglets), frise, équipe, outils |
 | `contact.html` | Formulaire de contact, coordonnées, FAQ |
 | `mentions-legales.html`, `cgv.html`, `confidentialite.html` | Pages légales |
 | `404.html` | Page d'erreur |

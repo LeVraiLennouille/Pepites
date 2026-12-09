@@ -43,10 +43,7 @@
         <c-checklist items="{{pepite.list.1}}"></c-checklist>
       </c-tab>
       <c-tab label="{{pepite.tab.2}}">
-        <p>{{pepite.p.2}}</p>
-        <c-checklist items="{{pepite.list.2}}"></c-checklist>
-      </c-tab>
-      <c-tab label="{{pepite.tab.3}}">
+        <p>{{pepite.p.proof}}</p>
         <c-timeline>
           <c-timeline-item year="01" title="{{pepite.step.1.title}}" text="{{pepite.step.1.text}}"></c-timeline-item>
           <c-timeline-item year="02" title="{{pepite.step.2.title}}" text="{{pepite.step.2.text}}" reveal="1"></c-timeline-item>
@@ -54,19 +51,17 @@
           <c-timeline-item year="04" title="{{pepite.step.4.title}}" text="{{pepite.step.4.text}}" reveal="3"></c-timeline-item>
         </c-timeline>
       </c-tab>
+      <c-tab label="{{pepite.tab.3}}">
+        <p>{{pepite.p.2}}</p>
+        <c-checklist items="{{pepite.list.2}}"></c-checklist>
+      </c-tab>
     </c-tabs>
     <c-row type="actions" reveal="">
-      <c-btn tag="button" variant="outline" modal="pepite-conditions" label="{{pepite.modal.button}}"></c-btn>
       <c-btn href="contact.html" label="{{pepite.cta}}"></c-btn>
+      <c-btn variant="outline" href="portfolio.html" label="{{pepite.portfolio}}"></c-btn>
     </c-row>
     <p class="note">{{pepite.note}}</p>
   </c-section>
-
-  <c-modal id="pepite-conditions" title="{{pepite.modal.title}}">
-    <p>{{pepite.modal.p.1}}</p>
-    <c-checklist items="{{pepite.modal.list}}"></c-checklist>
-    <p>{{pepite.modal.p.2}}</p>
-  </c-modal>
 
   <c-section variant="pale">
     <c-section-head label="{{a-propos.section-head.3.label}}" title="{{a-propos.section-head.3.title}}" accent="{{a-propos.section-head.3.accent}}" after="." align="center"></c-section-head>
