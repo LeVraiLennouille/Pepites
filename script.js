@@ -100,12 +100,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const backToTop = document.querySelector('.back-to-top');
   const onScroll = () => {
     if (nav) nav.classList.toggle('scrolled', window.scrollY > 50);
-    if (backToTop) backToTop.classList.toggle('is-visible', window.scrollY > 600);
   };
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
   if (backToTop) {
-    backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: motionOff() ? 'auto' : 'smooth' }));
+    backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: motionOff() ? 'instant' : 'smooth' }));
   }
 
   const burger = document.querySelector('.nav-burger');
@@ -398,7 +397,7 @@ document.addEventListener('DOMContentLoaded', () => {
       try { target = document.querySelector(hash); } catch (error) { return; }
       if (target) {
         e.preventDefault();
-        target.scrollIntoView({ behavior: motionOff() ? 'auto' : 'smooth', block: 'start' });
+        target.scrollIntoView({ behavior: motionOff() ? 'instant' : 'smooth', block: 'start' });
         if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
         target.focus({ preventScroll: true });
       }

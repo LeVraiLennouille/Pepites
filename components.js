@@ -71,7 +71,10 @@
 
   define('c-cursor', () => '<div class="cursor-blob" aria-hidden="true"></div>');
 
-  define('c-back-to-top', (a, inner, ctx) => `<button type="button" class="back-to-top" aria-label="${ctx.t('ui.top')}">↑</button>`);
+  const themeButton = ctx => `<button type="button" class="theme-toggle" aria-label="${ctx.t('ui.theme')}" aria-pressed="false"></button>`;
+  const motionButton = ctx => `<button type="button" class="motion-toggle" aria-label="${ctx.t('ui.motion')}" aria-pressed="false"></button>`;
+  const topButton = ctx => `<button type="button" class="back-to-top" aria-label="${ctx.t('ui.top')}">↑</button>`;
+  define('c-back-to-top', (a, inner, ctx) => topButton(ctx));
 
   define('c-lang-banner', (a, inner, ctx) => Object.keys(SITE.languages)
     .filter(code => code !== ctx.lang)
@@ -89,12 +92,12 @@
     const switcher = languages.length > 1
       ? `<div class="lang-switch" role="group" aria-label="${ctx.t('ui.language')}">${languages.map(code => `<a href="${ctx.langHref(code, ctx.page)}" hreflang="${code}" lang="${code}"${code === ctx.lang ? ' class="is-active" aria-current="true"' : ''}>${SITE.languages[code].label}</a>`).join('')}</div>`
       : '';
-    return `<nav class="nav" role="navigation" aria-label="${ctx.t('site.label')}"><div class="nav-inner"><a href="${ctx.to('index.html')}" class="nav-logo">${img(2, ` alt="${ctx.t('site.name')}"`)}</a><div class="nav-links">${links}${link(SITE.cta, 'nav-cta')}</div><div class="nav-tools">${switcher}<button type="button" class="theme-toggle" aria-label="${ctx.t('ui.theme')}" aria-pressed="false"></button><button type="button" class="motion-toggle" aria-label="${ctx.t('ui.motion')}" aria-pressed="false"></button></div><button type="button" class="nav-burger" aria-label="${ctx.t('ui.menu')}" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span><span></span></button></div></nav><div class="mobile-menu" id="mobile-menu">${links}${link(SITE.cta)}</div>`;
+    return `<nav class="nav" role="navigation" aria-label="${ctx.t('site.label')}"><div class="nav-inner"><a href="${ctx.to('index.html')}" class="nav-logo">${img(2, ` alt="${ctx.t('site.name')}"`)}</a><div class="nav-links">${links}${link(SITE.cta, 'nav-cta')}</div><div class="nav-tools">${switcher}</div><button type="button" class="nav-burger" aria-label="${ctx.t('ui.menu')}" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span><span></span></button></div></nav><div class="mobile-menu" id="mobile-menu">${links}${link(SITE.cta)}</div>`;
   });
 
   define('c-footer', (a, inner, ctx) => {
     const column = (title, links) => `<div class="footer-col"><h4>${ctx.t(title)}</h4>${links.map(([href, key]) => `<a href="${ctx.to(href)}">${ctx.t(key)}</a>`).join('')}</div>`;
-    return `<footer class="footer"><div class="footer-inner"><div class="footer-top"><div><div class="footer-brand">${img(3, ` alt="${ctx.t('site.name')}"`)}</div><p class="footer-desc">${ctx.t('footer.desc')}</p></div>${column('footer.title.1', [...SITE.nav, SITE.cta])}${column('footer.title.2', SITE.services.map(key => ['services.html', key]))}${column('footer.title.3', SITE.legal)}</div><div class="footer-bottom"><span>${ctx.t('footer.copy')}</span><span>${ctx.t('footer.credit')}</span></div></div></footer>`;
+    return `<footer class="footer"><div class="footer-inner"><div class="footer-top"><div><div class="footer-brand">${img(3, ` alt="${ctx.t('site.name')}"`)}</div><p class="footer-desc">${ctx.t('footer.desc')}</p></div>${column('footer.title.1', [...SITE.nav, SITE.cta])}${column('footer.title.2', SITE.services.map(key => ['services.html', key]))}${column('footer.title.3', SITE.legal)}</div><div class="footer-bottom"><span>${ctx.t('footer.copy')}</span><span class="footer-credit">${ctx.t('footer.credit')} <a href="${SITE.credit.url}">${SITE.credit.name}</a></span><div class="footer-tools">${themeButton(ctx)}${motionButton(ctx)}${topButton(ctx)}</div></div></div></footer>`;
   });
 
   define('c-img', a => `<img${attr('class', a.class)} src="https://picsum.photos/600/400?random=${a.n}" alt="${a.alt || ''}" width="${a.width || 600}" height="${a.height || 400}" loading="${a.loading || 'lazy'}">`);
@@ -149,7 +152,7 @@
 
   define('c-swatch', a => `<div class="swatch" data-swatch="${a.token}"><span>--color-${a.token}</span></div>`);
 
-  define('c-layout', (a, inner, ctx) => `<a class="skip-link" href="#main">${ctx.t('ui.skip')}</a>${a.loader === 'false' ? '' : '<c-loader></c-loader>'}<c-cursor></c-cursor><c-nav></c-nav><main id="main" tabindex="-1">${inner}</main><c-footer></c-footer><c-lang-banner></c-lang-banner><c-back-to-top></c-back-to-top>${inner.includes('<c-portfolio-item') ? '<c-lightbox></c-lightbox>' : ''}`);
+  define('c-layout', (a, inner, ctx) => `<a class="skip-link" href="#main">${ctx.t('ui.skip')}</a>${a.loader === 'false' ? '' : '<c-loader></c-loader>'}<c-cursor></c-cursor><c-nav></c-nav><main id="main" tabindex="-1">${inner}</main><c-footer></c-footer><c-lang-banner></c-lang-banner>${inner.includes('<c-portfolio-item') ? '<c-lightbox></c-lightbox>' : ''}`);
 
   define('c-section', (a, inner) => `<section${attr('id', a.id)} class="${cx('section', a.variant && `section--${a.variant}`)}"><div class="${cx('section-inner', 'narrow' in a && 'section-inner--narrow')}">${inner}</div></section>`);
 

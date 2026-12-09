@@ -32,6 +32,7 @@
     },
     nav: [['index.html', 'nav.index'], ['services.html', 'nav.services'], ['portfolio.html', 'nav.portfolio'], ['a-propos.html', 'nav.about']],
     cta: ['contact.html', 'nav.contact'],
+    credit: { name: 'Lennouille.fr', url: 'https://lennouille.fr' },
     services: ['footer.service.1', 'footer.service.2', 'footer.service.3', 'footer.service.4'],
     legal: [['mentions-legales.html', 'legal.mentions'], ['cgv.html', 'legal.cgv'], ['confidentialite.html', 'legal.privacy']],
     contact: [['📍', 'contact.1.label', 'contact.1.text'], ['📧', 'contact.2.label', 'contact.2.text'], ['⏰', 'contact.3.label', 'contact.3.text'], ['⚡', 'contact.4.label', 'contact.4.text']],
