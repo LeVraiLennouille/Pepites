@@ -48,7 +48,7 @@
   const cx = (...names) => names.filter(Boolean).join(' ');
   const reveal = delay => (delay === undefined ? '' : delay === '' ? 'reveal' : `reveal reveal-delay-${delay}`);
   const attr = (name, value) => (value ? ` ${name}="${value}"` : '');
-  const img = (n, extra = '') => `<img src="https://picsum.photos/600/400?random=${n}"${extra}>`;
+  const img = (n, extra = '') => `<img src="https://picsum.photos/600/400?random=${n}"${/\balt=/.test(extra) ? '' : ' alt=""'}${/\bwidth=/.test(extra) ? '' : ' width="600" height="400"'}${extra}>`;
   const heading = a => {
     const accent = a.accent ? `<span class="text-accent">${a.accent}</span>` : '';
     const after = a.after ? (/^[.!?,;:]/.test(a.after) ? a.after : ` ${a.after}`) : '';
@@ -66,9 +66,9 @@
 
   let uid = 0;
 
-  define('c-loader', () => `<div class="loader"><div class="loader-text">${img(1, ' class="loader-logo"')}</div><div class="loader-bar"><div class="loader-bar-fill"></div></div></div>`);
+  define('c-loader', () => `<div class="loader" aria-hidden="true"><div class="loader-text">${img(1, ' class="loader-logo"')}</div><div class="loader-bar"><div class="loader-bar-fill"></div></div></div>`);
 
-  define('c-cursor', () => '<div class="cursor-blob"></div>');
+  define('c-cursor', () => '<div class="cursor-blob" aria-hidden="true"></div>');
 
   define('c-back-to-top', (a, inner, ctx) => `<button type="button" class="back-to-top" aria-label="${ctx.t('ui.top')}">↑</button>`);
 
@@ -77,7 +77,7 @@
     .map(code => `<div class="lang-banner" data-lang="${code}" role="region" aria-label="${ctx.tIn(code, 'ui.langbanner.text')}"><p lang="${code}">${ctx.tIn(code, 'ui.langbanner.text')}</p>${button({ label: ctx.tIn(code, 'ui.langbanner.switch'), href: ctx.langHref(code, ctx.page), size: 'sm', class: 'lang-banner-link' }, { to: href => href })}<button type="button" class="lang-banner-close" aria-label="${ctx.tIn(code, 'ui.langbanner.close')}">×</button></div>`)
     .join(''));
 
-  define('c-lightbox', (a, inner, ctx) => `<div class="lightbox" role="dialog" aria-modal="true" aria-label="${ctx.t('site.label')}"><button type="button" class="lightbox-close" data-close aria-label="${ctx.t('ui.close')}">×</button><button type="button" class="lightbox-nav lightbox-prev" aria-label="${ctx.t('ui.prev')}">‹</button><figure class="lightbox-figure"><img class="lightbox-image"><figcaption class="lightbox-caption"></figcaption></figure><button type="button" class="lightbox-nav lightbox-next" aria-label="${ctx.t('ui.next')}">›</button></div>`);
+  define('c-lightbox', (a, inner, ctx) => `<div class="lightbox" role="dialog" aria-modal="true" aria-label="${ctx.t('ui.gallery')}"><button type="button" class="lightbox-close" data-close aria-label="${ctx.t('ui.close')}">×</button><button type="button" class="lightbox-nav lightbox-prev" aria-label="${ctx.t('ui.prev')}">‹</button><figure class="lightbox-figure"><img class="lightbox-image"><figcaption class="lightbox-caption"></figcaption></figure><button type="button" class="lightbox-nav lightbox-next" aria-label="${ctx.t('ui.next')}">›</button></div>`);
 
   define('c-modal', (a, inner, ctx) => `<div class="modal" id="${a.id}" role="dialog" aria-modal="true" aria-labelledby="${a.id}-title"><div class="modal-backdrop" data-close></div><div class="card modal-dialog"><button type="button" class="modal-close" data-close aria-label="${ctx.t('ui.close')}">×</button><h3 id="${a.id}-title">${a.title}</h3>${inner}</div></div>`);
 
@@ -88,19 +88,19 @@
     const switcher = languages.length > 1
       ? `<div class="lang-switch" role="group" aria-label="${ctx.t('ui.language')}">${languages.map(code => `<a href="${ctx.langHref(code, ctx.page)}" hreflang="${code}" lang="${code}"${code === ctx.lang ? ' class="is-active" aria-current="true"' : ''}>${SITE.languages[code].label}</a>`).join('')}</div>`
       : '';
-    return `<nav class="nav" role="navigation" aria-label="${ctx.t('site.label')}"><div class="nav-inner"><a href="${ctx.to('index.html')}" class="nav-logo">${img(2)}</a><div class="nav-links">${links}${link(SITE.cta, 'nav-cta')}</div><div class="nav-tools">${switcher}<button type="button" class="theme-toggle" aria-label="${ctx.t('ui.theme')}" aria-pressed="false"></button></div><button type="button" class="nav-burger" aria-label="${ctx.t('site.label')}"><span></span><span></span><span></span></button></div></nav><div class="mobile-menu">${links}${link(SITE.cta)}</div>`;
+    return `<nav class="nav" role="navigation" aria-label="${ctx.t('site.label')}"><div class="nav-inner"><a href="${ctx.to('index.html')}" class="nav-logo">${img(2, ` alt="${ctx.t('site.name')}"`)}</a><div class="nav-links">${links}${link(SITE.cta, 'nav-cta')}</div><div class="nav-tools">${switcher}<button type="button" class="theme-toggle" aria-label="${ctx.t('ui.theme')}" aria-pressed="false"></button><button type="button" class="motion-toggle" aria-label="${ctx.t('ui.motion')}" aria-pressed="false"></button></div><button type="button" class="nav-burger" aria-label="${ctx.t('ui.menu')}" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span><span></span></button></div></nav><div class="mobile-menu" id="mobile-menu">${links}${link(SITE.cta)}</div>`;
   });
 
   define('c-footer', (a, inner, ctx) => {
     const column = (title, links) => `<div class="footer-col"><h4>${ctx.t(title)}</h4>${links.map(([href, key]) => `<a href="${ctx.to(href)}">${ctx.t(key)}</a>`).join('')}</div>`;
-    return `<footer class="footer"><div class="footer-inner"><div class="footer-top"><div><div class="footer-brand">${img(3)}</div><p class="footer-desc">${ctx.t('footer.desc')}</p></div>${column('footer.title.1', [...SITE.nav, SITE.cta])}${column('footer.title.2', SITE.services.map(key => ['services.html', key]))}${column('footer.title.3', SITE.legal)}</div><div class="footer-bottom"><span>${ctx.t('footer.copy')}</span><span>${ctx.t('footer.credit')}</span></div></div></footer>`;
+    return `<footer class="footer"><div class="footer-inner"><div class="footer-top"><div><div class="footer-brand">${img(3, ` alt="${ctx.t('site.name')}"`)}</div><p class="footer-desc">${ctx.t('footer.desc')}</p></div>${column('footer.title.1', [...SITE.nav, SITE.cta])}${column('footer.title.2', SITE.services.map(key => ['services.html', key]))}${column('footer.title.3', SITE.legal)}</div><div class="footer-bottom"><span>${ctx.t('footer.copy')}</span><span>${ctx.t('footer.credit')}</span></div></div></footer>`;
   });
 
-  define('c-img', a => `<img${attr('class', a.class)} src="https://picsum.photos/600/400?random=${a.n}"${a.width ? ` width="${a.width}" height="${a.height}"` : ''} loading="${a.loading || 'lazy'}">`);
+  define('c-img', a => `<img${attr('class', a.class)} src="https://picsum.photos/600/400?random=${a.n}" alt="${a.alt || ''}" width="${a.width || 600}" height="${a.height || 400}" loading="${a.loading || 'lazy'}">`);
 
   define('c-btn', (a, inner, ctx) => button(a, ctx));
 
-  define('c-wave', () => '<div class="wavy-line"><svg viewBox="0 0 1440 60" preserveAspectRatio="none"><path d="M0 30 Q360 0 720 30 Q1080 60 1440 30 L1440 60 L0 60Z"/></svg></div>');
+  define('c-wave', () => '<div class="wavy-line" aria-hidden="true"><svg focusable="false" viewBox="0 0 1440 60" preserveAspectRatio="none"><path d="M0 30 Q360 0 720 30 Q1080 60 1440 30 L1440 60 L0 60Z"/></svg></div>');
 
   define('c-page-header', (a, inner) => `<header class="page-header${a.size ? ` page-header--${a.size}` : ''}">${a.code ? `<div class="error-code">${a.code}</div>` : ''}<h1 class="reveal">${heading(a)}</h1>${a.text ? `<p class="reveal reveal-delay-1">${a.text}</p>` : ''}${inner.trim() ? `<div class="row row--actions">${inner}</div>` : ''}</header>`);
 
@@ -108,13 +108,13 @@
 
   define('c-cta', (a, inner, ctx) => `<section class="cta-section"><h2 class="reveal">${heading(a)}</h2><p class="reveal reveal-delay-1">${a.text}</p>${button({ label: a.label, href: a.href || 'contact.html', arrow: '', reveal: '2' }, ctx)}</section>`);
 
-  define('c-marquee', (a, inner, ctx) => `<section class="stats-bar" aria-label="${ctx.t('site.label')}"><div class="stats-track">${inner.repeat(4)}</div></section>`);
+  define('c-marquee', (a, inner, ctx) => `<section class="stats-bar" aria-label="${ctx.t('ui.stats')}"><div class="stats-track">${inner}${`<div class="stats-dup" aria-hidden="true">${inner}</div>`.repeat(3)}</div></section>`);
 
-  define('c-stats-band', (a, inner, ctx) => `<section class="stats-bar" aria-label="${ctx.t('site.label')}"><div class="stats-static">${inner}</div></section>`);
+  define('c-stats-band', (a, inner, ctx) => `<section class="stats-bar" aria-label="${ctx.t('ui.stats')}"><div class="stats-static">${inner}</div></section>`);
 
   define('c-stat', a => {
     if (a.variant === 'block') {
-      const counter = 'animate' in a ? `${attr('data-count', a.value)}${attr('data-suffix', a.suffix)}>0` : `>${a.value}${a.suffix || ''}`;
+      const counter = 'animate' in a ? `${attr('data-count', a.value)}${attr('data-suffix', a.suffix)}>${a.value}${a.suffix || ''}` : `>${a.value}${a.suffix || ''}`;
       return `<div class="stat-block ${reveal(a.reveal) || 'reveal'}"><div class="number"${counter}</div><p class="label">${a.label}</p></div>`;
     }
     return `<div class="stat-item"><span class="number">${a.value}${a.suffix || ''}</span><span class="label">${a.label}</span></div>`;
@@ -124,16 +124,16 @@
     const action = a.action === 'button'
       ? button({ label: a.label, href: a.href, variant: 'outline', size: 'sm', arrow: '' }, ctx)
       : `<a href="${ctx.to(a.href)}" class="service-link">${a.label} <span class="arrow">→</span></a>`;
-    return `<article class="${cx('card', 'service-card', a.size && `service-card--${a.size}`, reveal(a.reveal))}"><div class="service-icon">${a.icon}</div><h3>${a.title}</h3><p>${a.text}</p>${action}</article>`;
+    return `<article class="${cx('card', 'service-card', a.size && `service-card--${a.size}`, reveal(a.reveal))}"><div class="service-icon" aria-hidden="true">${a.icon}</div><h3>${a.title}</h3><p>${a.text}</p>${action}</article>`;
   });
 
-  define('c-testimonial', a => `<div class="${cx('card', 'testimonial-card', reveal(a.reveal) || 'reveal')}"><div class="testimonial-stars">★★★★★</div><p class="testimonial-text">${a.text}</p><div class="testimonial-author">${a.author}</div></div>`);
+  define('c-testimonial', (a, inner, ctx) => `<div class="${cx('card', 'testimonial-card', reveal(a.reveal) || 'reveal')}"><div class="testimonial-stars" role="img" aria-label="${ctx.t('ui.stars')}">★★★★★</div><p class="testimonial-text">${a.text}</p><div class="testimonial-author">${a.author}</div></div>`);
 
   define('c-process-step', a => `<div class="${cx('process-step', reveal(a.reveal) || 'reveal')}"><h4>${a.title}</h4><p>${a.text}</p></div>`);
 
-  define('c-value-card', a => `<div class="${cx('card', 'value-card', reveal(a.reveal) || 'reveal')}"><div class="value-emoji">${a.icon}</div><h4>${a.title}</h4><p>${a.text}</p></div>`);
+  define('c-value-card', a => `<div class="${cx('card', 'value-card', reveal(a.reveal) || 'reveal')}"><div class="value-emoji" aria-hidden="true">${a.icon}</div><h4>${a.title}</h4><p>${a.text}</p></div>`);
 
-  define('c-portfolio-item', a => `<div class="${cx('portfolio-item', reveal(a.reveal) || 'reveal')}" data-category="${a.category}" tabindex="0" role="button">${img(a.n, ' loading="lazy"')}<div class="portfolio-overlay"><h4>${a.title}</h4><span>${a.text}</span></div></div>`);
+  define('c-portfolio-item', a => `<div class="${cx('portfolio-item', reveal(a.reveal) || 'reveal')}" data-category="${a.category}" tabindex="0" role="button" aria-haspopup="dialog">${img(a.n, ' loading="lazy"')}<div class="portfolio-overlay"><h4>${a.title}</h4><span>${a.text}</span></div></div>`);
 
   define('c-chip', a => `<span class="chip">${a.label}</span>`);
 
@@ -147,13 +147,13 @@
 
   define('c-swatch', a => `<div class="swatch" data-swatch="${a.token}"><span>--color-${a.token}</span></div>`);
 
-  define('c-layout', (a, inner) => `${a.loader === 'false' ? '' : '<c-loader></c-loader>'}<c-cursor></c-cursor><c-nav></c-nav><main>${inner}</main><c-footer></c-footer><c-lang-banner></c-lang-banner><c-back-to-top></c-back-to-top>${inner.includes('<c-portfolio-item') ? '<c-lightbox></c-lightbox>' : ''}`);
+  define('c-layout', (a, inner, ctx) => `<a class="skip-link" href="#main">${ctx.t('ui.skip')}</a>${a.loader === 'false' ? '' : '<c-loader></c-loader>'}<c-cursor></c-cursor><c-nav></c-nav><main id="main" tabindex="-1">${inner}</main><c-footer></c-footer><c-lang-banner></c-lang-banner><c-back-to-top></c-back-to-top>${inner.includes('<c-portfolio-item') ? '<c-lightbox></c-lightbox>' : ''}`);
 
   define('c-section', (a, inner) => `<section${attr('id', a.id)} class="${cx('section', a.variant && `section--${a.variant}`)}"><div class="${cx('section-inner', 'narrow' in a && 'section-inner--narrow')}">${inner}</div></section>`);
 
   define('c-grid', (a, inner) => `<div class="grid grid--${a.type}">${inner}</div>`);
 
-  define('c-row', (a, inner) => `<div class="${cx('row', `row--${a.type}`, reveal(a.reveal))}">${inner}</div>`);
+  define('c-row', (a, inner, ctx) => `<div class="${cx('row', `row--${a.type}`, reveal(a.reveal))}"${a.type === 'slider' ? ` tabindex="0" role="group" aria-label="${ctx.t('ui.slider')}"` : ''}>${inner}</div>`);
 
   define('c-section-foot', (a, inner) => `<div class="section-foot reveal"><p>${a.text}</p>${inner}</div>`);
 
@@ -165,36 +165,37 @@
     return `<div class="tabs reveal"><div class="tab-list" role="tablist">${tabs}</div>${panels}</div>`;
   });
 
-  define('c-hero', (a, inner, ctx) => `<header class="hero"><div class="hero-inner"><div class="hero-content"><div class="hero-badge"><span class="emoji">${a.icon}</span> ${a.badge}</div><h1><span class="line">${a.line1}</span><span class="line"><span class="highlight text-accent">${a.highlight}</span> ${a.line2}</span><span class="line">${a.line3}<span class="text-accent">.</span></span></h1><p class="hero-text">${a.text}</p><div class="hero-buttons">${button({ label: a.primary, href: a['primary-href'], arrow: '' }, ctx)}${button({ label: a.secondary, href: a['secondary-href'], variant: 'outline' }, ctx)}</div></div><div class="hero-visual"><div class="hero-img-wrapper">${img(a.n, ' width="420" height="500" loading="eager"')}</div><div class="hero-deco hero-deco--dot"></div><div class="hero-deco hero-deco--blob"></div><div class="hero-deco hero-deco--ring"></div><svg class="deco-squiggle deco-squiggle--wave" viewBox="0 0 80 80"><path class="draw-in" d="M10 40 Q25 10 40 40 Q55 70 70 40"/></svg><svg class="deco-squiggle deco-squiggle--cross float" viewBox="0 0 60 60"><circle cx="30" cy="30" r="8"/><path d="M30 10 L30 50 M10 30 L50 30"/></svg></div></div></header>`);
+  define('c-hero', (a, inner, ctx) => `<header class="hero"><div class="hero-inner"><div class="hero-content"><div class="hero-badge"><span class="emoji" aria-hidden="true">${a.icon}</span> ${a.badge}</div><h1><span class="line">${a.line1}</span><span class="line"><span class="highlight text-accent">${a.highlight}</span> ${a.line2}</span><span class="line">${a.line3}<span class="text-accent">.</span></span></h1><p class="hero-text">${a.text}</p><div class="hero-buttons">${button({ label: a.primary, href: a['primary-href'], arrow: '' }, ctx)}${button({ label: a.secondary, href: a['secondary-href'], variant: 'outline' }, ctx)}</div></div><div class="hero-visual"><div class="hero-img-wrapper">${img(a.n, ' width="420" height="500" loading="eager"')}</div><div class="hero-deco hero-deco--dot" aria-hidden="true"></div><div class="hero-deco hero-deco--blob" aria-hidden="true"></div><div class="hero-deco hero-deco--ring" aria-hidden="true"></div><svg class="deco-squiggle deco-squiggle--wave" aria-hidden="true" focusable="false" viewBox="0 0 80 80"><path class="draw-in" d="M10 40 Q25 10 40 40 Q55 70 70 40"/></svg><svg class="deco-squiggle deco-squiggle--cross float" aria-hidden="true" focusable="false" viewBox="0 0 60 60"><circle cx="30" cy="30" r="8"/><path d="M30 10 L30 50 M10 30 L50 30"/></svg></div></div></header>`);
 
   define('c-about-hero', (a, inner, ctx) => `<div class="about-hero reveal"><div class="about-img">${img(a.n, ' width="600" height="500" loading="lazy"')}</div><div class="about-text"><span class="section-label">${a.label}</span><h2>${heading(a)}</h2>${inner}${button({ label: a.button, href: a.href || 'contact.html', arrow: '' }, ctx)}</div></div>`);
 
-  const contactDetail = ([icon, label, text]) => `<div class="contact-detail"><div class="contact-detail-icon">${icon}</div><div class="contact-detail-text"><strong>${label}</strong>${text}</div></div>`;
-  const socialLink = (name, ctx) => `<a href="#" class="social-link" aria-label="${ctx.t('site.label')}"><svg viewBox="0 0 24 24"><path d="${ICONS[name]}"/></svg></a>`;
+  const contactDetail = ([icon, label, text]) => `<div class="contact-detail"><div class="contact-detail-icon" aria-hidden="true">${icon}</div><div class="contact-detail-text"><strong>${label}</strong>${text}</div></div>`;
+  const socialLink = (name, ctx) => `<a href="#" class="social-link" aria-label="${name.charAt(0).toUpperCase() + name.slice(1)}"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="${ICONS[name]}"/></svg></a>`;
 
   define('c-contact-card', (a, inner, ctx) => `<div class="contact-wrap reveal"><div class="card contact-info"><h3>${a.title}<span class="text-accent">${a.accent}</span></h3>${SITE.contact.map(([icon, label, text]) => contactDetail([icon, ctx.t(label), ctx.t(text)])).join('')}<hr class="divider"><p class="contact-note">${a.note}</p><div class="contact-socials">${SITE.socials.map(name => socialLink(name, ctx)).join('')}</div></div></div>`);
 
-  const form = (a, fields, ctx, modifier = '') => `<form class="${cx('form', modifier)}" novalidate${attr('data-endpoint', SITE.form.endpoint)}${attr('data-mailto', SITE.form.mailto)} data-subject="${ctx.t('form.subject')}" data-required="${ctx.t('form.required')}" data-invalid="${ctx.t('form.invalid')}" data-sending="${ctx.t('form.sending')}"><input class="visually-hidden" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">${fields}${button({ tag: 'button', type: 'submit', label: a.submit, arrow: '' }, ctx)}<p class="form-error" role="alert">${ctx.t('form.error')}</p><p class="form-success" role="status">${a.success}</p></form>`;
+  const form = (a, fields, ctx, modifier = '', note = '') => `<form class="${cx('form', modifier)}" novalidate${attr('data-endpoint', SITE.form.endpoint)}${attr('data-mailto', SITE.form.mailto)} data-subject="${ctx.t('form.subject')}" data-required="${ctx.t('form.required')}" data-invalid="${ctx.t('form.invalid')}" data-sending="${ctx.t('form.sending')}"><input class="visually-hidden" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">${modifier ? '' : `<div class="form-summary" role="alert" tabindex="-1" hidden><p>${ctx.t('form.summary')}</p><ul></ul></div>`}${fields}${button({ tag: 'button', type: 'submit', label: a.submit, arrow: '' }, ctx)}${note ? `<p class="form-note">${ctx.t(note)} <a href="${ctx.to('confidentialite.html')}">${ctx.t('ui.privacy')}</a></p>` : ''}<p class="form-error" role="alert">${ctx.t('form.error')}</p><p class="form-success" role="status">${a.success}</p></form>`;
 
-  define('c-form', (a, inner, ctx) => `<div class="card form-card reveal"><h3>${heading(a)}</h3>${form(a, inner, ctx)}</div>`);
+  define('c-form', (a, inner, ctx) => `<div class="card form-card reveal"><h3>${heading(a)}</h3>${form(a, inner, ctx, '', 'form.privacy.contact')}</div>`);
 
   define('c-field', a => {
     const id = `field-${++uid}`;
     const required = 'required' in a ? ' required' : '';
-    const common = `id="${id}" name="${a.name}" placeholder="${a.placeholder || ''}"${required}`;
+    const autocomplete = { name: 'name', email: 'email', tel: 'tel' }[a.name] || { email: 'email', tel: 'tel' }[a.type];
+    const common = `id="${id}" name="${a.name}" placeholder="${a.placeholder || ''}"${required}${autocomplete ? ` autocomplete="${autocomplete}"` : ''} aria-describedby="${id}-error"`;
     const controls = {
       textarea: `<textarea ${common} rows="${a.rows || 5}"></textarea>`,
-      select: `<select id="${id}" name="${a.name}"${required}><option value="">${a.placeholder || ''}</option>${list(a.options).map(option => `<option>${option}</option>`).join('')}</select>`
+      select: `<select id="${id}" name="${a.name}"${required} aria-describedby="${id}-error"><option value="">${a.placeholder || ''}</option>${list(a.options).map(option => `<option>${option}</option>`).join('')}</select>`
     };
     const control = controls[a.type] || `<input type="${a.type || 'text'}" ${common}>`;
-    return `<div class="field"><label${'hidelabel' in a ? ' class="visually-hidden"' : ''} for="${id}">${a.label}</label>${control}<span class="field-error"></span></div>`;
+    return `<div class="field"><label${'hidelabel' in a ? ' class="visually-hidden"' : ''} for="${id}">${a.label}</label>${control}<span class="field-error" id="${id}-error"></span></div>`;
   });
 
-  define('c-newsletter', (a, inner, ctx) => `<section class="newsletter"><div class="newsletter-inner"><h2 class="reveal">${heading(a)}</h2><p class="reveal reveal-delay-1">${a.text}</p>${form(a, `<c-field hidelabel type="email" name="email" label="${a.label}" placeholder="${a.placeholder}" required></c-field>`, ctx, 'form--inline')}</div></section>`);
+  define('c-newsletter', (a, inner, ctx) => `<section class="newsletter"><div class="newsletter-inner"><h2 class="reveal">${heading(a)}</h2><p class="reveal reveal-delay-1">${a.text}</p>${form(a, `<c-field hidelabel type="email" name="email" label="${a.label}" placeholder="${a.placeholder}" required></c-field>`, ctx, 'form--inline', 'form.privacy.newsletter')}</div></section>`);
 
   define('c-faq', (a, inner) => `<div class="faq">${inner}</div>`);
 
-  define('c-faq-item', a => `<details class="${cx('faq-item', reveal(a.reveal) || 'reveal')}" name="faq"><summary>${a.question}<span class="faq-icon">+</span></summary><div class="faq-answer"><p>${a.answer}</p></div></details>`);
+  define('c-faq-item', a => `<details class="${cx('faq-item', reveal(a.reveal) || 'reveal')}" name="faq"><summary>${a.question}<span class="faq-icon" aria-hidden="true">+</span></summary><div class="faq-answer"><p>${a.answer}</p></div></details>`);
 
   define('c-pricing-card', (a, inner, ctx) => {
     const featured = 'featured' in a;
@@ -203,7 +204,7 @@
     return `<div class="${cx('card', 'pricing-card', featured && 'pricing-card--featured', reveal(a.reveal) || 'reveal')}">${a.badge ? `<span class="pricing-badge">${a.badge}</span>` : ''}<h3 class="pricing-name">${a.name}</h3><div class="pricing-price"><span class="pricing-currency">${a.currency || '€'}</span>${a.price}<span class="pricing-period">${a.period}</span></div><p class="pricing-text">${a.text}</p><ul class="checklist">${features}</ul>${action}</div>`;
   });
 
-  define('c-team-card', a => `<div class="${cx('card', 'team-card', reveal(a.reveal) || 'reveal')}">${img(a.n, ' loading="lazy"')}<div class="team-card-body"><span class="team-role">${a.role}</span><h4>${a.name}</h4><p>${a.text}</p></div></div>`);
+  define('c-team-card', a => `<div class="${cx('card', 'team-card', reveal(a.reveal) || 'reveal')}">${img(a.n, ` alt="${a.name}" loading="lazy"`)}<div class="team-card-body"><span class="team-role">${a.role}</span><h4>${a.name}</h4><p>${a.text}</p></div></div>`);
 
   define('c-timeline', (a, inner) => `<div class="timeline">${inner}</div>`);
 

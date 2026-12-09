@@ -9,6 +9,33 @@ document.addEventListener('DOMContentLoaded', () => {
     set: (key, value) => { try { localStorage.setItem(key, value); } catch (error) { return null; } }
   };
 
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const applyMotion = paused => {
+    if (paused) document.documentElement.dataset.motion = 'paused';
+    else delete document.documentElement.dataset.motion;
+    document.querySelectorAll('.motion-toggle').forEach(button => button.setAttribute('aria-pressed', paused));
+  };
+  applyMotion(local.get('motion') === 'paused');
+  document.querySelectorAll('.motion-toggle').forEach(button => {
+    button.addEventListener('click', () => {
+      const next = document.documentElement.dataset.motion !== 'paused';
+      local.set('motion', next ? 'paused' : 'running');
+      applyMotion(next);
+    });
+  });
+  const motionOff = () => reducedMotion.matches || document.documentElement.dataset.motion === 'paused';
+
+  const focusable = container => [...container.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]):not([tabindex="-1"]), select, textarea, summary, [tabindex]:not([tabindex="-1"])')]
+    .filter(el => el.offsetParent !== null || el === document.activeElement);
+  const trapFocus = (event, elements) => {
+    if (event.key !== 'Tab' || !elements.length) return;
+    const first = elements[0];
+    const last = elements[elements.length - 1];
+    if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+    else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    else if (!elements.includes(document.activeElement)) { event.preventDefault(); first.focus(); }
+  };
+
   const colorScheme = window.matchMedia('(prefers-color-scheme: dark)');
   const applyTheme = theme => {
     document.documentElement.dataset.theme = theme;
@@ -49,11 +76,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const loader = document.querySelector('.loader');
   if (loader) {
-    if (store.get('visited')) {
+    if (store.get('visited') || motionOff()) {
       loader.remove();
     } else {
       store.set('visited');
-      setTimeout(() => loader.classList.add('hidden'), 1400);
+      setTimeout(() => loader.classList.add('hidden'), 600);
     }
   }
 
@@ -78,12 +105,13 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
   if (backToTop) {
-    backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: motionOff() ? 'auto' : 'smooth' }));
   }
 
   const burger = document.querySelector('.nav-burger');
   const mobileMenu = document.querySelector('.mobile-menu');
   const setMenu = open => {
+    burger.setAttribute('aria-expanded', open);
     burger.classList.toggle('active', open);
     mobileMenu.classList.toggle('open', open);
     document.body.classList.toggle('is-locked', open);
@@ -91,6 +119,9 @@ document.addEventListener('DOMContentLoaded', () => {
   if (burger && mobileMenu) {
     burger.addEventListener('click', () => setMenu(!mobileMenu.classList.contains('open')));
     mobileMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setMenu(false)));
+    document.addEventListener('keydown', e => {
+      if (mobileMenu.classList.contains('open')) trapFocus(e, [burger, ...mobileMenu.querySelectorAll('a')]);
+    });
   }
 
   const reveals = document.querySelectorAll('.reveal');
@@ -108,12 +139,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const counters = document.querySelectorAll('[data-count]');
   if (counters.length) {
+    const animateCounters = !motionOff();
+    if (animateCounters) counters.forEach(el => { el.textContent = '0' + (el.getAttribute('data-suffix') || ''); });
     const counterObserver = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (!entry.isIntersecting) return;
         const el = entry.target;
         const target = parseInt(el.getAttribute('data-count'), 10);
         const suffix = el.getAttribute('data-suffix') || '';
+        if (!animateCounters) { el.textContent = target + suffix; counterObserver.unobserve(el); return; }
         const step = Math.ceil(target / 40);
         let current = 0;
         const timer = setInterval(() => {
@@ -145,10 +179,12 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   const filters = document.querySelectorAll('.filter-btn');
+  filters.forEach(btn => btn.setAttribute('aria-pressed', btn.classList.contains('active-filter')));
   filters.forEach(btn => {
     btn.addEventListener('click', () => {
       filters.forEach(other => {
         const active = other === btn;
+        other.setAttribute('aria-pressed', active);
         other.classList.toggle('active-filter', active);
         other.classList.toggle('btn-secondary', active);
         other.classList.toggle('btn-outline', !active);
@@ -175,6 +211,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const item = items[current];
       image.src = item.querySelector('img').src.replace('/600/400', '/1200/800');
       caption.textContent = item.querySelector('h4').textContent + ' · ' + item.querySelector('span').textContent;
+      image.alt = caption.textContent;
     };
     const close = () => {
       lightbox.classList.remove('is-open');
@@ -204,6 +241,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     document.addEventListener('keydown', e => {
       if (!lightbox.classList.contains('is-open')) return;
+      trapFocus(e, focusable(lightbox));
       if (e.key === 'Escape') close();
       if (e.key === 'ArrowLeft') show(current - 1);
       if (e.key === 'ArrowRight') show(current + 1);
@@ -259,6 +297,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
   document.addEventListener('keydown', e => {
+    if (activeModal) trapFocus(e, focusable(activeModal.querySelector('.modal-dialog')));
     if (e.key !== 'Escape') return;
     closeModal();
     if (mobileMenu && mobileMenu.classList.contains('open')) setMenu(false);
@@ -267,6 +306,25 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('.form').forEach(form => {
     const fields = [...form.querySelectorAll('.field')];
     const submit = form.querySelector('[type="submit"]');
+    const summary = form.querySelector('.form-summary');
+    const showSummary = () => {
+      if (!summary) return false;
+      const list = summary.querySelector('ul');
+      list.innerHTML = '';
+      fields.filter(field => field.classList.contains('field--invalid')).forEach(field => {
+        const input = field.querySelector('input, textarea, select');
+        const item = document.createElement('li');
+        const link = document.createElement('a');
+        link.href = '#' + input.id;
+        link.textContent = field.querySelector('label').textContent + ' : ' + field.querySelector('.field-error').textContent;
+        link.addEventListener('click', event => { event.preventDefault(); event.stopPropagation(); input.focus(); });
+        item.appendChild(link);
+        list.appendChild(item);
+      });
+      summary.hidden = false;
+      summary.focus();
+      return true;
+    };
     const validate = field => {
       const input = field.querySelector('input, textarea, select');
       const error = field.querySelector('.field-error');
@@ -277,6 +335,7 @@ document.addEventListener('DOMContentLoaded', () => {
         message = form.dataset.invalid;
       }
       field.classList.toggle('field--invalid', Boolean(message));
+      input.setAttribute('aria-invalid', Boolean(message));
       error.textContent = message;
       return !message;
     };
@@ -307,9 +366,10 @@ document.addEventListener('DOMContentLoaded', () => {
       form.classList.remove('is-error');
       const results = fields.map(validate);
       if (!results.every(Boolean)) {
-        fields[results.indexOf(false)].querySelector('input, textarea, select').focus();
+        if (!showSummary()) fields[results.indexOf(false)].querySelector('input, textarea, select').focus();
         return;
       }
+      if (summary) summary.hidden = true;
       const data = new FormData(form);
       if (data.get('_gotcha')) return;
       const label = submit.innerHTML;
@@ -332,10 +392,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.querySelectorAll('a[href^="#"]').forEach(a => {
     a.addEventListener('click', e => {
-      const target = document.querySelector(a.getAttribute('href'));
+      const hash = a.getAttribute('href');
+      if (hash.length < 2) return;
+      let target = null;
+      try { target = document.querySelector(hash); } catch (error) { return; }
       if (target) {
         e.preventDefault();
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        target.scrollIntoView({ behavior: motionOff() ? 'auto' : 'smooth', block: 'start' });
+        if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+        target.focus({ preventScroll: true });
       }
     });
   });
@@ -345,7 +410,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!link || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     if (link.target || link.hasAttribute('download') || link.origin !== window.location.origin) return;
     if (link.pathname === window.location.pathname && link.search === window.location.search) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (motionOff()) return;
     e.preventDefault();
     document.body.classList.add('is-leaving');
     setTimeout(() => { window.location.href = link.href; }, 300);
