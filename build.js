@@ -50,7 +50,7 @@ languages.forEach(lang => {
   });
 });
 
-['style.css', 'script.js'].forEach(file => fs.copyFileSync(path.join(root, file), path.join(dist, file)));
+['style.css', 'script.js', 'pepite.svg'].forEach(file => fs.copyFileSync(path.join(root, file), path.join(dist, file)));
 fs.cpSync(path.join(root, 'fonts'), path.join(dist, 'fonts'), { recursive: true });
 
 const site = new URL(SITE.url);

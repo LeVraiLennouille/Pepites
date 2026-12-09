@@ -39,8 +39,9 @@
       if (build) return `${prefix}${target === SITE.defaultLang ? '' : `${target}/`}${file}`;
       return `${file}${target === SITE.defaultLang ? '' : `?lang=${target}`}`;
     };
-    const to = href => (!build && lang !== SITE.defaultLang && /^[\w-]+\.html$/.test(href || '') ? `${href}?lang=${lang}` : href);
-    return { page, lang, build, t, tIn, langHref, to };
+    const to = href => (!build && lang !== SITE.defaultLang && /^[\w-]+\.html(#[\w-]+)?$/.test(href || '') ? href.replace(/^([\w-]+\.html)/, `$1?lang=${lang}`) : href);
+    const asset = file => `${build ? prefix : ''}${file}`;
+    return { page, lang, build, t, tIn, langHref, to, asset };
   };
 
   const registry = {};
@@ -106,6 +107,7 @@
 
   define('c-section-head', a => `<div class="section-head reveal${a.align ? ` section-head--${a.align}` : ''}"><span class="section-label">${a.label}</span><h2 class="section-title">${heading(a)}</h2>${a.text ? `<p class="section-desc">${a.text}</p>` : ''}</div>`);
 
+  define('c-pepite-cta', (a, inner, ctx) => `<div class="card pepite-cta reveal"><div class="pepite-cta-logo"><img src="${ctx.asset('pepite.svg')}" alt="" width="190" height="68" loading="lazy"></div><div class="pepite-cta-body"><h2>${heading(a)}</h2><p>${a.text}</p>${button({ label: a.label, href: a.href || 'a-propos.html#pepite', arrow: '' }, ctx)}</div></div>`);
   define('c-cta', (a, inner, ctx) => `<section class="cta-section"><h2 class="reveal">${heading(a)}</h2><p class="reveal reveal-delay-1">${a.text}</p>${button({ label: a.label, href: a.href || 'contact.html', arrow: '', reveal: '2' }, ctx)}</section>`);
 
   define('c-marquee', (a, inner, ctx) => `<section class="stats-bar" aria-label="${ctx.t('ui.stats')}"><div class="stats-track">${inner}${`<div class="stats-dup" aria-hidden="true">${inner}</div>`.repeat(3)}</div></section>`);
