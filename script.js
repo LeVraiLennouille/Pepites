@@ -287,7 +287,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (activeModal) trapFocus(e, focusable(activeModal.querySelector('.modal-dialog')));
     if (e.key !== 'Escape') return;
     closeModal();
-    if (mobileMenu && mobileMenu.classList.contains('open')) setMenu(false);
+    if (mobileMenu && mobileMenu.classList.contains('open')) { setMenu(false); burger.focus(); }
   });
 
   document.querySelectorAll('.form').forEach(form => {

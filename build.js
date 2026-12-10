@@ -52,6 +52,7 @@ languages.forEach(lang => {
 
 ['style.css', 'script.js', 'pepite.svg'].forEach(file => fs.copyFileSync(path.join(root, file), path.join(dist, file)));
 fs.cpSync(path.join(root, 'fonts'), path.join(dist, 'fonts'), { recursive: true });
+if (fs.existsSync(path.join(root, 'images'))) fs.cpSync(path.join(root, 'images'), path.join(dist, 'images'), { recursive: true });
 
 const site = new URL(SITE.url);
 const base = SITE.url.replace(/\/$/, '');
