@@ -892,14 +892,25 @@ p { font-size: var(--fs-p); max-width: var(--measure); }
 
 .pricing-card { position: relative; display: flex; flex-direction: column; gap: var(--space-sm); border: var(--border-card); transition: var(--transition-base); }
 .pricing-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-card-hover); }
-.pricing-card--featured { --card-bg: var(--color-brand); border-color: var(--color-brand); color: var(--color-white); box-shadow: var(--shadow-pricing); }
+.pricing-card--featured { --card-bg: var(--color-brand); border-color: var(--color-brand); color: var(--color-white); box-shadow: var(--shadow-pricing); overflow: hidden; }
+.pricing-card--featured::before {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 30%;
+  width: 44%;
+  height: 44%;
+  opacity: 0.55;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 300' fill='none' stroke='white' stroke-width='1.2'%3E%3Cpolyline points='200,10 10,150 200,290' stroke-opacity='0.55'/%3E%3Cpolyline points='200,19 23,150 200,281' stroke-opacity='0.51'/%3E%3Cpolyline points='200,28 36,150 200,272' stroke-opacity='0.47'/%3E%3Cpolyline points='200,37 49,150 200,263' stroke-opacity='0.43'/%3E%3Cpolyline points='200,46 62,150 200,254' stroke-opacity='0.39'/%3E%3Cpolyline points='200,55 75,150 200,245' stroke-opacity='0.35'/%3E%3Cpolyline points='200,64 88,150 200,236' stroke-opacity='0.31'/%3E%3Cpolyline points='200,73 101,150 200,227' stroke-opacity='0.27'/%3E%3Cpolyline points='200,82 114,150 200,218' stroke-opacity='0.23'/%3E%3C/svg%3E") right center / contain no-repeat;
+  pointer-events: none;
+}
+.pricing-card--featured > :not(.pricing-badge) { position: relative; z-index: var(--z-base); }
 .pricing-badge {
   position: absolute;
-  top: 0;
+  top: var(--space-md);
   right: var(--space-md);
-  transform: translateY(-50%);
-  background: var(--color-accent);
-  color: var(--color-white);
+  background: var(--color-accent-light);
+  color: var(--color-brand);
   padding: var(--space-3xs) var(--space-sm);
   border-radius: var(--radius-xl);
   font-family: var(--font-display);
@@ -908,18 +919,59 @@ p { font-size: var(--fs-p); max-width: var(--measure); }
   text-transform: uppercase;
   letter-spacing: var(--ls-label);
 }
-.pricing-name { font-size: var(--fs-xl); color: var(--color-heading); }
-.pricing-card--featured .pricing-name { color: var(--color-white); }
-.pricing-price { font-family: var(--font-display); font-weight: var(--fw-black); font-size: var(--fs-price); line-height: 1; color: var(--color-accent-text); }
-.pricing-currency { font-size: var(--fs-2xl); vertical-align: top; margin-right: var(--space-3xs); }
-.pricing-period { font-size: var(--fs-sm); font-weight: var(--fw-medium); color: var(--color-muted); margin-left: var(--space-2xs); }
-.pricing-card--featured .pricing-period { color: var(--color-white); opacity: var(--opacity-soft); }
+.pricing-price { display: flex; align-items: baseline; gap: 0; font-family: var(--font-display); font-weight: var(--fw-medium); line-height: 1; color: var(--color-heading); }
+.pricing-amount { font-size: clamp(2rem, 3.6vw, 2.75rem); letter-spacing: -0.02em; }
+.pricing-currency { margin-left: 0.15em; font-size: clamp(1.4rem, 2.4vw, 1.9rem); }
+.pricing-period { margin-left: var(--space-2xs); font-family: var(--font-body); font-size: var(--fs-sm); font-weight: var(--fw-medium); color: var(--color-muted); }
+.pricing-name { margin-top: var(--space-sm); font-size: var(--fs-lg); font-weight: var(--fw-bold); text-transform: uppercase; letter-spacing: 0.02em; color: var(--color-heading); }
 .pricing-text { font-size: var(--fs-sm); color: var(--color-muted); }
+.pricing-card--featured .pricing-price,
+.pricing-card--featured .pricing-name { color: var(--color-white); }
+.pricing-card--featured .pricing-period { color: var(--color-white); opacity: var(--opacity-soft); }
 .pricing-card--featured .pricing-text { color: var(--color-white); opacity: var(--opacity-high); }
+
+/* Liste des offres : une grande carte qui contient les formules, la formule mise en avant déborde */
+.pricing-card .checklist { gap: var(--space-sm); margin: var(--space-xs) 0 var(--space-md); font-size: var(--fs-base); }
+.pricing-card .checklist li { min-height: 1.5rem; padding-left: 2.25rem; display: flex; align-items: center; color: var(--color-text); }
+.pricing-card .checklist li::before {
+  content: '✓';
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: var(--radius-round);
+  background: var(--color-surface);
+  color: var(--color-heading);
+  font-size: 0.7rem;
+}
+.pricing-card--featured .checklist li { color: var(--color-white); }
+.pricing-card--featured .checklist li::before { background: rgba(var(--rgb-white), 0.2); color: var(--color-white); }
+.pricing-card .btn { margin-top: auto; width: 100%; justify-content: center; background: var(--color-heading); border-color: var(--color-heading); color: var(--color-bg); }
+.pricing-card .btn:hover { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-white); }
+.pricing-card--featured .btn { background: var(--color-white); border-color: var(--color-white); color: var(--color-brand); }
+.pricing-card--featured .btn:hover { background: var(--color-accent-light); border-color: var(--color-accent-light); color: var(--color-brand); }
+
+.grid--pricing {
+  --grid-gap: var(--space-xl);
+  padding: var(--space-xl);
+  border-radius: var(--radius-lg);
+  background: var(--color-card);
+  box-shadow: var(--shadow-card-hover);
+}
+.grid--pricing .pricing-card { --card-padding: var(--space-md); }
+.grid--pricing .pricing-card:not(.pricing-card--featured) { --card-bg: transparent; border-color: transparent; box-shadow: none; }
+.grid--pricing .pricing-card:not(.pricing-card--featured):hover { transform: none; }
+.grid--pricing .pricing-card--featured { --card-padding: var(--space-lg); margin-block: calc(-1 * (var(--space-xl) + var(--space-md))); padding-top: calc(var(--space-lg) + 2.5rem); }
+@media (max-width: 1024px) {
+  .grid--pricing { padding: var(--space-md); }
+  .grid--pricing .pricing-card--featured { margin-block: 0; padding-top: var(--card-padding); }
+  .pricing-badge { position: static; align-self: flex-start; }
+}
 .checklist { display: grid; gap: var(--space-xs); margin: var(--space-sm) 0; font-size: var(--fs-md); }
 .checklist li { position: relative; padding-left: var(--space-lg); }
 .checklist li::before { content: '✓'; position: absolute; left: 0; color: var(--color-accent-text); font-weight: var(--fw-bold); }
-.pricing-card .btn { margin-top: auto; justify-content: center; }
 
 .team-card { --card-padding: 0; overflow: hidden; text-align: center; border: var(--border-card); transition: var(--transition-base); }
 .team-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-card-hover); }

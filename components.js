@@ -202,8 +202,8 @@
   define('c-pricing-card', (a, inner, ctx) => {
     const featured = 'featured' in a;
     const features = list(a.features).map(item => `<li>${item}</li>`).join('');
-    const action = button({ label: a.label, href: a.href || 'contact.html', variant: featured ? 'primary' : 'outline' }, ctx);
-    return `<div class="${cx('card', 'pricing-card', featured && 'pricing-card--featured', reveal(a.reveal) || 'reveal')}">${a.badge ? `<span class="pricing-badge">${a.badge}</span>` : ''}<h3 class="pricing-name">${a.name}</h3><div class="pricing-price"><span class="pricing-currency">${a.currency || '€'}</span>${a.price}<span class="pricing-period">${a.period}</span></div><p class="pricing-text">${a.text}</p><ul class="checklist">${features}</ul>${action}</div>`;
+    const action = button({ label: a.label, href: a.href || 'contact.html', variant: 'primary' }, ctx);
+    return `<div class="${cx('card', 'pricing-card', featured && 'pricing-card--featured', reveal(a.reveal) || 'reveal')}">${a.badge ? `<span class="pricing-badge">${a.badge}</span>` : ''}<div class="pricing-price"><span class="pricing-amount">${a.price}</span><span class="pricing-currency">${a.currency || '€'}</span><span class="pricing-period">${a.period}</span></div><h3 class="pricing-name">${a.name}</h3><p class="pricing-text">${a.text}</p><ul class="checklist">${features}</ul>${action}</div>`;
   });
 
   define('c-team-card', a => `<div class="${cx('card', 'team-card', reveal(a.reveal) || 'reveal')}">${img(a.n, ` alt="${a.name}" loading="lazy"`)}<div class="team-card-body"><span class="team-role">${a.role}</span><h4>${a.name}</h4><p>${a.text}</p></div></div>`);
