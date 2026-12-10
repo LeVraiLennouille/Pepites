@@ -1566,8 +1566,10 @@ body:has(.lang-banner.is-visible) .footer { padding-bottom: var(--size-banner-of
   justify-content: center;
   max-width: 100%;
   align-items: center;
-  gap: var(--space-xs);
-  padding: var(--space-3xs);
+  gap: 2px;
+  padding: 3px;
+  --size-theme-toggle: 30px;
+  --size-tool-icon: 15px;
   border: var(--border-width) solid var(--color-white-15);
   border-radius: var(--radius-xl);
   background: var(--color-white-10);
@@ -1578,6 +1580,7 @@ body:has(.lang-banner.is-visible) .footer { padding-bottom: var(--size-banner-of
 .footer-tools .motion-toggle:hover { background: var(--color-white-15); border-color: var(--color-white-15); }
 .footer-tools .motion-toggle[aria-pressed="true"],
 .footer-tools .theme-toggle[aria-pressed="true"] { background: var(--color-accent-light); color: var(--color-brand); }
+.footer-tools .back-to-top { padding: 0 var(--space-sm); font-size: 0.68rem; letter-spacing: 0.08em; }
 .footer-tools .back-to-top:hover { background: var(--color-white); color: var(--color-brand); }
 
 @media (max-width: 1024px) {
