@@ -86,8 +86,20 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const nav = document.querySelector('.nav');
   const backToTop = document.querySelector('.back-to-top');
+  const progress = document.createElement('div');
+  progress.className = 'read-progress';
+  progress.setAttribute('aria-hidden', 'true');
+  progress.innerHTML = '<span></span>';
+  const progressBar = progress.firstChild;
   const onScroll = () => {
     if (nav) nav.classList.toggle('scrolled', window.scrollY > 50);
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    if (max > window.innerHeight * 1.5) {
+      if (!progress.isConnected) document.body.appendChild(progress);
+      progressBar.style.transform = 'scaleX(' + Math.min(1, window.scrollY / max) + ')';
+    } else if (progress.isConnected) {
+      progress.remove();
+    }
   };
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
@@ -177,6 +189,8 @@ document.addEventListener('DOMContentLoaded', () => {
         other.classList.toggle('btn-outline', !active);
       });
       const filter = btn.dataset.filter;
+      const portfolioGrid = document.querySelector('.grid--portfolio');
+      if (portfolioGrid) portfolioGrid.dataset.filter = filter;
       document.querySelectorAll('.portfolio-item').forEach(item => {
         const visible = filter === 'all' || item.dataset.category === filter;
         item.classList.toggle('is-hidden', !visible);
@@ -199,6 +213,11 @@ document.addEventListener('DOMContentLoaded', () => {
       image.src = item.querySelector('img').src.replace('/600/400', '/1200/800');
       caption.textContent = item.querySelector('h4').textContent + ' · ' + item.querySelector('span').textContent;
       image.alt = caption.textContent;
+      const link = lightbox.querySelector('.lightbox-link');
+      if (link) {
+        link.hidden = !item.dataset.href;
+        if (item.dataset.href) link.href = item.dataset.href;
+      }
     };
     const close = () => {
       lightbox.classList.remove('is-open');

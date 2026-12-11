@@ -78,7 +78,7 @@
     .map(code => `<div class="lang-banner" data-lang="${code}" role="region" aria-label="${ctx.tIn(code, 'ui.langbanner.text')}"><p lang="${code}">${ctx.tIn(code, 'ui.langbanner.text')}</p>${button({ label: ctx.tIn(code, 'ui.langbanner.switch'), href: ctx.langHref(code, ctx.page), size: 'sm', class: 'lang-banner-link' }, { to: href => href })}<button type="button" class="lang-banner-close" aria-label="${ctx.tIn(code, 'ui.langbanner.close')}">×</button></div>`)
     .join(''));
 
-  define('c-lightbox', (a, inner, ctx) => `<div class="lightbox" role="dialog" aria-modal="true" aria-label="${ctx.t('ui.gallery')}"><button type="button" class="lightbox-close" data-close aria-label="${ctx.t('ui.close')}">×</button><button type="button" class="lightbox-nav lightbox-prev" aria-label="${ctx.t('ui.prev')}">‹</button><figure class="lightbox-figure"><img class="lightbox-image"><figcaption class="lightbox-caption"></figcaption></figure><button type="button" class="lightbox-nav lightbox-next" aria-label="${ctx.t('ui.next')}">›</button></div>`);
+  define('c-lightbox', (a, inner, ctx) => `<div class="lightbox" role="dialog" aria-modal="true" aria-label="${ctx.t('ui.gallery')}"><button type="button" class="lightbox-close" data-close aria-label="${ctx.t('ui.close')}">×</button><button type="button" class="lightbox-nav lightbox-prev" aria-label="${ctx.t('ui.prev')}">‹</button><figure class="lightbox-figure"><img class="lightbox-image"><figcaption class="lightbox-caption"></figcaption><a class="btn btn-primary lightbox-link" href="#" hidden>${ctx.t('ui.case-study')}</a></figure><button type="button" class="lightbox-nav lightbox-next" aria-label="${ctx.t('ui.next')}">›</button></div>`);
 
   define('c-modal', (a, inner, ctx) => `<div class="modal" id="${a.id}" role="dialog" aria-modal="true" aria-labelledby="${a.id}-title"><div class="modal-backdrop" data-close></div><div class="card modal-dialog"><button type="button" class="modal-close" data-close aria-label="${ctx.t('ui.close')}">×</button><h3 id="${a.id}-title">${a.title}</h3>${inner}</div></div>`);
 
@@ -122,20 +122,28 @@
     return `<div class="stat-item"><span class="number">${a.value}${a.suffix || ''}</span><span class="label">${a.label}</span></div>`;
   });
 
+  const ICON_SVG = {"rocket": "<path d=\"M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z\"/><path d=\"m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z\"/><path d=\"M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0\"/><path d=\"M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5\"/>", "eye": "<path d=\"M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>", "smartphone": "<rect width=\"14\" height=\"20\" x=\"5\" y=\"2\" rx=\"2\"/><path d=\"M12 18h.01\"/>", "file-text": "<path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z\"/><path d=\"M14 2v4a2 2 0 0 0 2 2h4\"/><path d=\"M10 9H8\"/><path d=\"M16 13H8\"/><path d=\"M16 17H8\"/>", "target": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><circle cx=\"12\" cy=\"12\" r=\"6\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/>", "lightbulb": "<path d=\"M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5\"/><path d=\"M9 18h6\"/><path d=\"M10 22h4\"/>", "users": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"/><path d=\"M16 3.13a4 4 0 0 1 0 7.75\"/>", "palette": "<circle cx=\"13.5\" cy=\"6.5\" r=\".5\" fill=\"currentColor\"/><circle cx=\"17.5\" cy=\"10.5\" r=\".5\" fill=\"currentColor\"/><circle cx=\"8.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\"/><circle cx=\"6.5\" cy=\"12.5\" r=\".5\" fill=\"currentColor\"/><path d=\"M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.93 0 1.65-.75 1.65-1.69 0-.44-.18-.84-.44-1.13-.29-.29-.44-.65-.44-1.13a1.64 1.64 0 0 1 1.67-1.67h2c3.05 0 5.55-2.5 5.55-5.55C21.97 6.01 17.46 2 12 2z\"/>", "code": "<path d=\"m16 18 6-6-6-6\"/><path d=\"m8 6-6 6 6 6\"/>", "search": "<circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"m21 21-4.3-4.3\"/>", "layout": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M3 9h18\"/><path d=\"M9 21V9\"/>", "sparkles": "<path d=\"m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3z\"/>"};
+  const iconHtml = name => ICON_SVG[name] ? `<svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">${ICON_SVG[name]}</svg>` : (name || '');
+  const initials = name => {
+    const words = String(name || '').replace(/[\[\]:]/g, ' ').split(/\s+/).filter(Boolean);
+    if (!words.length || String(name).trim().startsWith('[')) return '?';
+    return (words[0][0] + (words.length > 1 ? words[words.length - 1][0] : '')).toUpperCase();
+  };
+
   define('c-service-card', (a, inner, ctx) => {
     const action = a.action === 'button'
       ? button({ label: a.label, href: a.href, variant: 'outline', size: 'sm' }, ctx)
       : `<a href="${ctx.to(a.href)}" class="service-link">${a.label} <span class="arrow">→</span></a>`;
-    return `<article class="${cx('card', 'service-card', a.size && `service-card--${a.size}`, reveal(a.reveal))}"><div class="service-icon" aria-hidden="true">${a.icon}</div><h3>${a.title}</h3><p>${a.text}</p>${action}</article>`;
+    return `<article class="${cx('card', 'service-card', a.size && `service-card--${a.size}`, reveal(a.reveal))}"><div class="service-icon" aria-hidden="true">${iconHtml(a.icon)}</div><h3>${a.title}</h3><p>${a.text}</p>${action}</article>`;
   });
 
-  define('c-testimonial', (a, inner, ctx) => `<div class="${cx('card', 'testimonial-card', reveal(a.reveal) || 'reveal')}"><div class="testimonial-stars" role="img" aria-label="${ctx.t('ui.stars')}">★★★★★</div><p class="testimonial-text">${a.text}</p><div class="testimonial-author">${a.author}</div></div>`);
+  define('c-testimonial', (a, inner, ctx) => `<div class="${cx('card', 'testimonial-card', reveal(a.reveal) || 'reveal')}"><span class="testimonial-quote" aria-hidden="true">“</span><p class="testimonial-text">${a.text}</p><div class="testimonial-person"><span class="testimonial-avatar" aria-hidden="true">${a.photo ? `<img src="${ctx.asset(a.photo)}" alt="" width="48" height="48" loading="lazy">` : initials(a.author)}</span><div><div class="testimonial-author">${a.author}</div>${a.role ? `<div class="testimonial-role">${a.role}</div>` : ''}</div></div></div>`);
 
   define('c-process-step', a => `<div class="${cx('process-step', reveal(a.reveal) || 'reveal')}"><h4>${a.title}</h4><p>${a.text}</p></div>`);
 
-  define('c-value-card', a => `<div class="${cx('card', 'value-card', reveal(a.reveal) || 'reveal')}"><div class="value-emoji" aria-hidden="true">${a.icon}</div><h4>${a.title}</h4><p>${a.text}</p></div>`);
+  define('c-value-card', a => `<div class="${cx('card', 'value-card', reveal(a.reveal) || 'reveal')}"><div class="service-icon value-icon" aria-hidden="true">${iconHtml(a.icon)}</div><h4>${a.title}</h4><p>${a.text}</p></div>`);
 
-  define('c-portfolio-item', a => `<div class="${cx('portfolio-item', reveal(a.reveal) || 'reveal')}" data-category="${a.category}" tabindex="0" role="button" aria-haspopup="dialog">${img(a.n, ' loading="lazy"')}<div class="portfolio-overlay"><h4>${a.title}</h4><span>${a.text}</span></div></div>`);
+  define('c-portfolio-item', (a, inner, ctx) => `<div class="${cx('portfolio-item', 'featured' in a && 'portfolio-item--featured', reveal(a.reveal) || 'reveal')}" data-category="${a.category}"${a.href ? ` data-href="${ctx.to(a.href)}"` : ''} tabindex="0" role="button" aria-haspopup="dialog">${img(a.n, ' loading="lazy"')}<div class="portfolio-overlay"><span class="portfolio-cat">${a.text}</span><h4>${a.title}</h4><span class="portfolio-more" aria-hidden="true">${ctx.t('ui.project')}</span></div></div>`);
 
   define('c-chip', a => `<span class="chip">${a.label}</span>`);
 
