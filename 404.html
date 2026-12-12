@@ -7,10 +7,20 @@
 </head>
 <body>
 <c-layout loader="false">
-  <c-page-header size="full" code="404" title="{{404.page-header.title}}" accent="{{404.page-header.accent}}" text="{{404.page-header.text}}">
+  <c-page-header art="404" title="{{404.page-header.title}}" accent="{{404.page-header.accent}}" text="{{404.page-header.text}}">
     <c-btn label="{{404.btn.1.label}}" href="index.html"></c-btn>
     <c-btn variant="outline" label="{{404.btn.2.label}}" href="contact.html"></c-btn>
   </c-page-header>
+
+  <c-section variant="pale">
+    <c-section-head label="{{404.links.label}}" title="{{404.links.title}}" accent="{{404.links.accent}}" after="." align="center"></c-section-head>
+    <c-grid type="services">
+      <c-service-card icon="home" title="{{404.card.1.title}}" text="{{404.card.1.text}}" label="{{404.card.1.label}}" href="index.html"></c-service-card>
+      <c-service-card icon="rocket" title="{{404.card.2.title}}" text="{{404.card.2.text}}" label="{{404.card.2.label}}" href="services.html" reveal="1"></c-service-card>
+      <c-service-card icon="eye" title="{{404.card.3.title}}" text="{{404.card.3.text}}" label="{{404.card.3.label}}" href="portfolio.html" reveal="2"></c-service-card>
+      <c-service-card icon="mail" title="{{404.card.4.title}}" text="{{404.card.4.text}}" label="{{404.card.4.label}}" href="contact.html" reveal="3"></c-service-card>
+    </c-grid>
+  </c-section>
 </c-layout>
 <script src="site.config.js"></script>
 <script src="lang/fr.js"></script>

@@ -341,6 +341,7 @@ document.addEventListener('DOMContentLoaded', () => {
         message = form.dataset.invalid;
       }
       field.classList.toggle('field--invalid', Boolean(message));
+      field.classList.toggle('field--valid', !message && Boolean(input.value.trim()));
       input.setAttribute('aria-invalid', Boolean(message));
       error.textContent = message;
       return !message;
@@ -362,9 +363,24 @@ document.addEventListener('DOMContentLoaded', () => {
       await new Promise(resolve => setTimeout(resolve, 800));
     };
     fields.forEach(field => {
-      field.querySelector('input, textarea, select').addEventListener('input', () => {
-        if (field.classList.contains('field--invalid')) validate(field);
+      const input = field.querySelector('input, textarea, select');
+      const counter = field.querySelector('.field-counter');
+      const count = () => {
+        if (!counter) return;
+        counter.textContent = input.value.length + ' / ' + input.maxLength;
+        counter.classList.toggle('is-near', input.value.length >= input.maxLength * 0.9);
+      };
+      input.addEventListener('input', () => {
+        count();
+        if (field.classList.contains('field--invalid') || field.classList.contains('field--valid')) validate(field);
       });
+      input.addEventListener('change', () => { if (input.value.trim()) validate(field); });
+      input.addEventListener('blur', () => { if (input.value.trim()) validate(field); });
+      form.addEventListener('reset', () => setTimeout(() => {
+        field.classList.remove('field--valid', 'field--invalid');
+        input.removeAttribute('aria-invalid');
+        count();
+      }));
     });
     form.addEventListener('submit', async event => {
       event.preventDefault();
@@ -386,6 +402,8 @@ document.addEventListener('DOMContentLoaded', () => {
         await send(data);
         form.reset();
         form.classList.add('is-sent');
+        const done = form.querySelector('.form-success');
+        if (done) done.focus();
       } catch (error) {
         form.classList.add('is-error');
       } finally {
@@ -394,6 +412,29 @@ document.addEventListener('DOMContentLoaded', () => {
         submit.innerHTML = label;
       }
     });
+  });
+
+  const stickyCta = document.querySelector('.sticky-cta');
+  if (stickyCta) {
+    const watched = new Set();
+    let scrolledPast = false;
+    const updateSticky = () => stickyCta.classList.toggle('is-visible', scrolledPast && watched.size === 0);
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => (entry.isIntersecting ? watched.add(entry.target) : watched.delete(entry.target)));
+        updateSticky();
+      });
+      document.querySelectorAll('.cta-section .btn, .footer').forEach(target => observer.observe(target));
+    }
+    window.addEventListener('scroll', () => { scrolledPast = window.scrollY > 400; updateSticky(); }, { passive: true });
+  }
+
+  document.querySelectorAll('main img, .footer-brand img').forEach(image => {
+    if (image.complete) return;
+    image.classList.add('is-loading');
+    const settle = () => image.classList.remove('is-loading');
+    image.addEventListener('load', settle, { once: true });
+    image.addEventListener('error', settle, { once: true });
   });
 
   document.querySelectorAll('a[href^="#"]').forEach(a => {
